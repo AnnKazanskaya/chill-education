@@ -550,11 +550,12 @@ function usdPayModal(p) {
     </div>`;
   document.body.appendChild(wrap);
   wrap.addEventListener('click', e => { if (e.target === wrap) { clearInterval(t); wrap.remove(); } });
+  wrap.querySelector('[data-cnt]').closest('a').addEventListener('click', () => { clearInterval(t); wrap.remove(); });
   let n = 60;
   const t = setInterval(() => {
     n--; const el = wrap.querySelector('[data-cnt]');
     if (el) el.textContent = n;
-    if (n <= 0) { clearInterval(t); location.href = p.payAlt; }
+    if (n <= 0) { clearInterval(t); wrap.remove(); (window.chillPay || (u => { location.href = u; }))(p.payAlt); }
   }, 1000);
 }
 renderPricing();
@@ -642,5 +643,6 @@ document.querySelectorAll('form[data-leadform]').forEach(form => {
   });
 });
 </script>
+<script src="/pay-who.js"></script>
 </body>
 </html>
