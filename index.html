@@ -87,6 +87,21 @@
     #steps .stack-card:nth-child(3){top:110px}
     #steps .stack-card:nth-child(4){top:124px}
   }
+  .gift-cat{width:176px;height:auto;flex-shrink:0;margin:-58px 0 -14px}
+  .gift-go{flex-shrink:0;background:#fff;color:#B91420;font-weight:800;font-size:16px;padding:15px 26px;border-radius:14px;text-align:center}
+  @media(max-width:620px){.gift-cat{width:112px;margin:-46px 0 0 -6px}.gift-go{width:100%}}
+  /* планшет: в меню шесть пунктов, поэтому кнопка короче и отступы меньше */
+  @media(min-width:761px) and (max-width:1120px){
+    [data-nav]{gap:16px!important}
+    [data-nav] a{font-size:14px!important;white-space:nowrap}
+    .btn-signup{padding:11px 14px!important;font-size:14px!important;white-space:nowrap}
+    .lbl-full{display:none}
+    .lbl-short{display:inline}
+  }
+  @media(min-width:761px) and (max-width:920px){
+    [data-nav]{gap:12px!important}
+    [data-nav] a[href="gift/"]{display:none}
+  }
   @media(max-width:520px){.leadform{flex-wrap:wrap}.leadform button{width:100%}}
 </style>
 </head>
@@ -104,6 +119,7 @@
       <a href="#reviews" style="font-weight:600;font-size:15px;color:#42476A;text-decoration:none">Отзывы</a>
       <a href="#demo" style="font-weight:600;font-size:15px;color:#42476A;text-decoration:none">Демо-урок</a>
       <a href="pay.html" style="font-weight:600;font-size:15px;color:#42476A;text-decoration:none">Оплата</a>
+      <a href="gift/" style="font-weight:600;font-size:15px;color:#42476A;text-decoration:none">Сертификаты</a>
     </nav>
     <a href="#lead" class="btn-signup" style="display:inline-flex;align-items:center;gap:8px;background:#FF7A1A;color:#fff;font-weight:700;font-size:15px;padding:12px 22px;border-radius:14px;text-decoration:none;box-shadow:0 8px 20px rgba(255,122,26,.32)"><span class="lbl-full">Записаться на бесплатный урок</span><span class="lbl-short">Бесплатный урок</span></a>
   </header>
@@ -147,6 +163,18 @@
       <span class="hero-hello" style="position:absolute;top:6%;right:14%;z-index:4;background:#FF7A1A;color:#fff;font-weight:800;font-size:14px;padding:9px 14px;border-radius:14px 14px 14px 4px;box-shadow:0 10px 22px rgba(255,122,26,.4)">Hello!</span>
     </div>
   </section>
+
+  <!-- ============ ПОДАРОЧНЫЕ СЕРТИФИКАТЫ (сезонный блок) ============ -->
+  <a href="gift/" id="gift-banner" onclick="try{gtag('event','gift_banner_click')}catch(e){}" style="position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:40px;background:radial-gradient(circle at 12% 50%,#E23442,#B91420 60%);border-radius:26px;padding:24px clamp(18px,3vw,36px);text-decoration:none;box-shadow:0 24px 50px -28px rgba(185,20,32,.6)">
+    <div style="display:flex;align-items:center;gap:clamp(14px,2vw,26px);flex:1 1 280px;min-width:0">
+      <img src="gift/santa.webp" alt="" class="gift-cat">
+      <div>
+        <div class="h-nunito" style="font-weight:900;font-size:clamp(21px,2.8vw,30px);line-height:1.12;letter-spacing:-.5px;color:#fff">Подари английский на Новый год и Рождество</div>
+        <div style="font-size:15px;line-height:1.45;color:rgba(255,255,255,.92);margin-top:6px">Сертификат с праздничным котом и твоим поздравлением</div>
+      </div>
+    </div>
+    <span class="gift-go">Собрать сертификат</span>
+  </a>
 
   <!-- ============ FEATURES ============ -->
   <section class="sec" style="padding:48px 0 20px">
@@ -318,6 +346,7 @@
           <a href="#reviews" style="font-size:14px;color:#5A5F7D;text-decoration:none">Отзывы</a>
           <a href="#demo" style="font-size:14px;color:#5A5F7D;text-decoration:none">Демо-урок</a>
           <a href="pay.html" style="font-size:14px;color:#5A5F7D;text-decoration:none">Оплата</a>
+          <a href="gift/" style="font-size:14px;color:#5A5F7D;text-decoration:none">Подарочные сертификаты</a>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px">
           <span style="font-weight:800;font-size:14px;margin-bottom:2px">Контакты</span>

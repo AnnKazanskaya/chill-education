@@ -1,0 +1,20 @@
+/* Сертификат: общий вид для страницы и для файла sertifikaty/vpisat-imena.html. Все размеры от ширины карточки. */
+.cert{position:relative;container-type:inline-size;width:100%;aspect-ratio:1.6;overflow:hidden;border-radius:26px;color:var(--ct,#fff);font-family:'Manrope',sans-serif}
+.cert .bg{position:absolute;inset:0;background:var(--cb)}
+.cert .art{position:absolute;right:2.5cqw;top:50%;width:43cqw;height:54cqw;transform:translateY(-50%);object-fit:contain}
+.cert .in{position:absolute;left:5.5cqw;top:4cqw;bottom:3.8cqw;width:49cqw;display:flex;flex-direction:column}
+.cert .lg{height:6.5cqw;width:auto;align-self:flex-start;margin-left:-.6cqw}
+.cert .kind{font-weight:700;font-size:max(10px,2.7cqw);line-height:1.2;margin-top:1.8cqw;color:var(--ca)}
+.cert .num{font:900 9.1cqw/1 'Nunito',sans-serif;letter-spacing:-.03em;margin-top:.6cqw}
+.cert .of{font:900 4.6cqw/1.1 'Nunito',sans-serif;letter-spacing:-.02em}
+.cert .msg{font-weight:600;font-size:max(10px,2.6cqw);line-height:1.36;margin-top:1.8cqw;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cert .msg.long{font-size:max(9.5px,2.25cqw)}
+.cert .nm{margin-top:auto;display:flex;flex-direction:column;gap:.8cqw}
+.cert .nm div{display:flex;align-items:baseline;gap:2cqw;font-size:max(10px,2.6cqw)}
+.cert .nm span{flex:none;width:9.5cqw;min-width:45px;white-space:nowrap;opacity:.85}
+.cert .nm b{flex:1;min-width:0;height:1.45em;border-bottom:1.5px solid var(--cl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cert .ft{font-size:2cqw;line-height:1.3;font-weight:600;margin-top:1.3cqw;opacity:.9}
+.cert[data-d=santa]{--cb:radial-gradient(circle at 78% 45%,#EF4150,#C0121F 62%);--ca:#FFE1A8;--cl:rgba(255,255,255,.5)}
+.cert[data-d=lights]{--cb:radial-gradient(circle at 78% 48%,#3C55D8,#121B5C 64%);--ca:#FFC94D;--cl:rgba(255,255,255,.45)}
+.cert[data-d=globe]{--cb:radial-gradient(circle at 78% 48%,#F6FBFF,#BBD9F4 70%);--ct:#1A1E33;--ca:#2440D9;--cl:rgba(26,30,51,.35)}
+.cert[data-d=bus]{--cb:radial-gradient(circle at 78% 52%,#FFE08A,#FFBE2E 68%);--ct:#1A1E33;--ca:#B40F1B;--cl:rgba(26,30,51,.4)}
