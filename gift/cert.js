@@ -22,7 +22,7 @@ function drawCert(el, g) {
   const img = (cls, src) => { const e = mk('img', cls); e.alt = ''; if (src) e.src = src; return e; };
   const main = mk('div', 'mn'), big = mk('div', 'big'), word = mk('span', ''), stub = mk('div', 'stub'), tip = mk('div', 'tip');
   word.append(mk('i', '', g.n === 4 ? 'урока' : 'уроков'), mk('i', '', 'английского'));
-  big.append(mk('b', '', String(g.n)), word); main.append(big);
+  big.dataset.n = g.n; big.append(mk('b', '', String(g.n)), word); main.append(big);
   if (g.msg) main.append(mk('div', 'msg', g.msg));
   const who = [g.to, g.from ? 'от ' + g.from : ''].filter(Boolean).join(' '); if (who) main.append(mk('div', 'who', who));
   stub.append(img('lg', '../img/logo.png'), mk('div', 'kind', 'Подарочный сертификат'), mk('div', 'no', g.no ? '№ ' + g.no : '№ ••••••'));

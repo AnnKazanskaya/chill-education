@@ -9,6 +9,9 @@
 .cert .mn{position:absolute;left:5.6cqw;top:10.6cqw;width:66cqw}
 .cert .big{display:flex;align-items:center;gap:1.7cqw;font-family:'Nunito',sans-serif;font-weight:900}
 .cert .big b{font-weight:900;font-size:18cqw;line-height:.8;letter-spacing:-.05em}
+/* у цифр в шрифте разное пустое поле слева: сдвигаем, чтобы цифра, поздравление и имена начинались с одной линии */
+.cert .big[data-n='4'] b{margin-left:-.25cqw}.cert .big[data-n='8'] b{margin-left:-.31cqw}.cert .big[data-n='12'] b{margin-left:-1.19cqw}
+.cert .who{text-indent:0;margin-left:-.13cqw}
 .cert .big span{font-size:5cqw;line-height:1.02;letter-spacing:-.025em}
 .cert .big i{display:block;font-style:normal}
 .cert .msg{width:34cqw;margin-top:3.2cqw;font-weight:600;font-size:2.75cqw;line-height:1.36;overflow-wrap:anywhere}
@@ -17,13 +20,13 @@
 .cert.long .who{font-size:2.9cqw;margin-top:1.6cqw}
 .cert.xl .msg{font-size:2.1cqw;line-height:1.28;margin-top:1.6cqw}
 .cert.xl .who{font-size:2.35cqw;margin-top:1.1cqw}
-.cert .stub{position:absolute;right:0;top:0;bottom:0;width:24.4cqw;color:#1A1E33;display:flex;flex-direction:column;align-items:center;text-align:center;padding:5cqw 1.8cqw 4.4cqw 2.4cqw}
+.cert .stub{position:absolute;right:0;top:0;bottom:0;width:24.4cqw;color:#1A1E33;display:flex;flex-direction:column;align-items:center;text-align:center;padding:5cqw 1.8cqw 4.4cqw 3.4cqw}
 .cert .stub img{position:static}
-.cert .lg{width:15cqw;height:auto}
+.cert .lg{width:15cqw;height:auto;transform:translateX(-0.03cqw)}
 .cert .kind{font-weight:700;font-size:2.15cqw;line-height:1.25;margin-top:1.8cqw;color:#4A4F6D}
 .cert .no{font-family:'Nunito',sans-serif;font-weight:900;font-size:3.85cqw;line-height:1.15;letter-spacing:-.01em;margin-top:.3cqw;white-space:nowrap}
 .cert .qr{width:17.2cqw;height:17.2cqw;margin-top:1.5cqw}
-.cert .tip{font-weight:600;font-size:1.95cqw;line-height:1.35;margin-top:1.4cqw}
+.cert .tip{font-weight:600;font-size:1.9cqw;line-height:1.35;margin-top:1.4cqw}
 .cert .tip b{display:block;font-weight:800;color:#2440D9}
 .cert .till{font-weight:700;font-size:1.95cqw;line-height:1.3;margin-top:auto;color:#4A4F6D}
 .cert:not(.got) .qr{object-fit:contain;padding:1.6cqw}
