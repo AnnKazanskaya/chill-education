@@ -4,7 +4,7 @@
 .cert .art{position:absolute;right:2.5cqw;top:50%;width:43cqw;height:54cqw;transform:translateY(-50%);object-fit:contain}
 .cert .in{position:absolute;left:5.5cqw;top:4cqw;bottom:3.8cqw;width:49cqw;display:flex;flex-direction:column}
 .cert .lg{height:6.5cqw;width:auto;align-self:flex-start;margin-left:-.6cqw}
-.cert .kind{font-weight:700;font-size:max(10px,2.7cqw);line-height:1.2;margin-top:1.8cqw;color:var(--ca)}
+.cert .kind{font-weight:700;font-size:max(10px,2.7cqw);line-height:1.2;margin-top:1.8cqw;color:var(--ca);white-space:nowrap}
 .cert .num{font:900 9.1cqw/1 'Nunito',sans-serif;letter-spacing:-.03em;margin-top:.6cqw}
 .cert .of{font:900 4.6cqw/1.1 'Nunito',sans-serif;letter-spacing:-.02em}
 .cert .msg{font-weight:600;font-size:max(10px,2.6cqw);line-height:1.36;margin-top:1.8cqw;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
