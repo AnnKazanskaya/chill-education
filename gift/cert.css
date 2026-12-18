@@ -1,34 +1,33 @@
-/* Сертификат: общий вид для страницы и для файла sertifikaty/vpisat-imena.html. Все размеры от ширины карточки. */
-.cert{position:relative;container-type:inline-size;width:100%;aspect-ratio:1.6;overflow:hidden;border-radius:26px;color:var(--ct,#fff);font-family:'Manrope',sans-serif}
-.cert .bg{position:absolute;inset:0;background:var(--cb)}
-.cert .art{position:absolute;right:2.5cqw;top:50%;width:43cqw;height:54cqw;transform:translateY(-50%);object-fit:contain}
-.cert .in{position:absolute;left:5.5cqw;top:4cqw;bottom:3.8cqw;width:49cqw;display:flex;flex-direction:column}
-.cert .lg{height:6.5cqw;width:auto;align-self:flex-start;margin-left:-.6cqw}
-.cert .kind{font-weight:700;font-size:max(10px,2.7cqw);line-height:1.2;margin-top:1.8cqw;color:var(--ca);white-space:nowrap}
-.cert .num{font:900 9.1cqw/1 'Nunito',sans-serif;letter-spacing:-.03em;margin-top:.6cqw}
-.cert .of{font:900 4.6cqw/1.1 'Nunito',sans-serif;letter-spacing:-.02em}
-.cert .msg{font-weight:600;font-size:max(10px,2.6cqw);line-height:1.36;margin-top:1.8cqw;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cert .msg.long{font-size:max(9.5px,2.25cqw)}
-.cert .nm{margin-top:auto;display:flex;flex-direction:column;gap:.8cqw}
-.cert .nm div{display:flex;align-items:baseline;gap:2cqw;font-size:max(10px,2.6cqw)}
-.cert .nm span{flex:none;width:9.5cqw;min-width:45px;white-space:nowrap;opacity:.85}
-.cert .nm b{flex:1;min-width:0;height:1.45em;border-bottom:1.5px solid var(--cl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cert .ft{font-size:2cqw;line-height:1.3;font-weight:600;margin-top:1.3cqw;opacity:.9}
-.cert[data-d=santa]{--cb:radial-gradient(circle at 78% 45%,#EF4150,#C0121F 62%);--ca:#FFE1A8;--cl:rgba(255,255,255,.5)}
-.cert[data-d=lights]{--cb:radial-gradient(circle at 78% 48%,#3C55D8,#121B5C 64%);--ca:#FFC94D;--cl:rgba(255,255,255,.45)}
-.cert[data-d=globe]{--cb:radial-gradient(circle at 78% 48%,#F6FBFF,#BBD9F4 70%);--ct:#1A1E33;--ca:#2440D9;--cl:rgba(26,30,51,.35)}
-.cert[data-d=bus]{--cb:radial-gradient(circle at 78% 52%,#FFE08A,#FFBE2E 68%);--ct:#1A1E33;--ca:#B40F1B;--cl:rgba(26,30,51,.4)}
-/* карточка на узком телефоне: длинное поздравление помещается целиком */
-@container (max-width:370px){.cert .lg{height:5.6cqw}.cert .kind{margin-top:1.2cqw}.cert .msg{margin-top:1.2cqw}.cert .msg.long{font-size:8.5px;line-height:1.28}.cert .nm{gap:.3cqw}.cert .ft{margin-top:.8cqw}}
-@container (max-width:300px){.cert .kind{font-size:8.5px}.cert .msg.long{font-size:7.6px;-webkit-line-clamp:4}}
-/* выданный сертификат: снизу белая полоса, где написано, как начать, и QR-код на страницу подарка */
-.cert .strip{display:none}
-.cert.got .strip{position:absolute;left:0;right:0;bottom:0;height:15.6cqw;background:#fff;color:#1A1E33;display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:0 2.2cqw 0 5.5cqw}
-.cert.got .st{display:flex;flex-direction:column;gap:.5cqw;min-width:0}
-.cert.got .st b{font-weight:800;font-size:3cqw;line-height:1.25}
-.cert.got .st span{font-weight:600;font-size:2.4cqw;line-height:1.3;color:#3A3F5C}
-.cert.got .qr{flex:none;width:13.4cqw;height:13.4cqw}
-.cert.got .in{top:3.4cqw;bottom:17cqw}
-.cert.got .art{top:2cqw;height:43.5cqw;transform:none}
-.cert.got .lg{height:5.4cqw}.cert.got .kind{margin-top:1.2cqw}.cert.got .num{font-size:8cqw}.cert.got .of{font-size:4cqw}.cert.got .msg{margin-top:1.2cqw}
-@container (max-width:420px){.got .lg{height:4.6cqw!important}.got .num{font-size:7.4cqw!important}.got .kind{font-size:2.7cqw!important;margin-top:.8cqw!important}.got .msg,.got .nm div{font-size:2.5cqw!important}.got .msg.long{font-size:2.25cqw!important}.got .nm span{min-width:0!important}}
+/* Подарочный билет: слева сцена с котом, справа корешок с QR-кодом и номером. Все размеры от ширины карточки (cqw).
+   Сцену (фон, гирлянда, снег, край корешка) рисует cert.js одной и той же картинкой для страницы, PNG и PDF. */
+.cert{position:relative;container-type:inline-size;width:100%;aspect-ratio:1.6;overflow:hidden;border-radius:26px;font-family:'Manrope',sans-serif;color:var(--ct);background:#fff}
+.cert img{position:absolute;display:block}
+.cert .sb,.cert .sf{left:0;top:0;width:100%;height:100%}
+.cert .art{left:var(--ax);width:var(--aw);bottom:var(--ay);height:auto}
+.cert .paw{left:66.2cqw;width:8.6cqw;bottom:3.4cqw;height:auto;display:none}
+.cert[data-d=santa] .paw{display:block}
+.cert .mn{position:absolute;left:5.6cqw;top:10.6cqw;width:66cqw}
+.cert .big{display:flex;align-items:center;gap:1.7cqw;font-family:'Nunito',sans-serif;font-weight:900}
+.cert .big b{font-weight:900;font-size:18cqw;line-height:.8;letter-spacing:-.05em}
+.cert .big span{font-size:5cqw;line-height:1.02;letter-spacing:-.025em}
+.cert .big i{display:block;font-style:normal}
+.cert .msg{width:34cqw;margin-top:3.2cqw;font-weight:600;font-size:2.75cqw;line-height:1.36;overflow-wrap:anywhere}
+.cert .who{width:34cqw;margin-top:2.2cqw;font-family:'Nunito',sans-serif;font-weight:900;font-size:4cqw;line-height:1.14;letter-spacing:-.015em;color:var(--ca);overflow-wrap:anywhere}
+.cert.long .msg{font-size:2.4cqw;margin-top:2.4cqw}
+.cert.long .who{font-size:2.9cqw;margin-top:1.6cqw}
+.cert.xl .msg{font-size:2.1cqw;line-height:1.28;margin-top:1.6cqw}
+.cert.xl .who{font-size:2.35cqw;margin-top:1.1cqw}
+.cert .stub{position:absolute;right:0;top:0;bottom:0;width:24.4cqw;color:#1A1E33;display:flex;flex-direction:column;align-items:center;text-align:center;padding:5cqw 1.8cqw 4.4cqw 2.4cqw}
+.cert .stub img{position:static}
+.cert .lg{width:15cqw;height:auto}
+.cert .kind{font-weight:700;font-size:2.15cqw;line-height:1.25;margin-top:1.8cqw;color:#4A4F6D}
+.cert .no{font-family:'Nunito',sans-serif;font-weight:900;font-size:3.85cqw;line-height:1.15;letter-spacing:-.01em;margin-top:.3cqw;white-space:nowrap}
+.cert .qr{width:17.2cqw;height:17.2cqw;margin-top:1.5cqw}
+.cert .tip{font-weight:600;font-size:1.95cqw;line-height:1.35;margin-top:1.4cqw}
+.cert .tip b{display:block;font-weight:800;color:#2440D9}
+.cert .till{font-weight:700;font-size:1.95cqw;line-height:1.3;margin-top:auto;color:#4A4F6D}
+.cert:not(.got) .qr{object-fit:contain;padding:1.6cqw}
+.cert[data-d=santa]{--ct:#fff;--ca:#FFD45E;--ax:37.5cqw;--aw:33cqw;--ay:1cqw}
+.cert[data-d=lights]{--ct:#fff;--ca:#FFD45E;--ax:37.2cqw;--aw:37.6cqw;--ay:-1cqw}
+.cert[data-d=globe]{--ct:#1A1E33;--ca:#2440D9;--ax:41.5cqw;--aw:31cqw;--ay:3.4cqw}
+.cert[data-d=bus]{--ct:#1A1E33;--ca:#B40F1B;--ax:40.5cqw;--aw:33cqw;--ay:3.2cqw}

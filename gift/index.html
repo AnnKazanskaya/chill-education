@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cert.css?v=5">
+<link rel="stylesheet" href="cert.css?v=6">
 <style>
   :root{--ink:#1A1E33;--soft:#5A5F7D;--blue:#2440D9;--night:#16236B;--orange:#FF7A1A;--bg:#EEF0FB;--line:#DDE1F3}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -91,7 +91,8 @@
   textarea.in-t{resize:vertical;min-height:84px;line-height:1.45;display:block}
   .side .cert{box-shadow:0 34px 60px -30px rgba(10,18,70,.55)}
   .side .cert.swap .art{animation:swap .5s cubic-bezier(.3,1.5,.5,1)}
-  @keyframes swap{from{transform:translateY(-50%) scale(.7) rotate(-8deg)}to{transform:translateY(-50%)}}
+  @keyframes swap{from{transform:translateY(14%) scale(.82) rotate(-5deg)}to{transform:none}}
+  .side .cert .art{transform-origin:50% 100%}
   .packs{display:grid;gap:12px;margin-bottom:30px}
   .packs label{position:relative;cursor:pointer}
   .packs span.card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:2px solid transparent;border-radius:20px;padding:20px 24px}
@@ -279,13 +280,7 @@
     </div>
 
     <div class="side">
-      <div class="cert" id="cert" data-d="santa">
-        <div class="bg"></div><img class="art" id="c-art" src="santa.webp" alt="">
-        <div class="in"><img class="lg" id="c-logo" src="../halloween/img/logo-light.webp" alt=""><div class="kind">Подарочный сертификат<span id="c-no"></span></div><div class="num" id="c-num"></div><div class="of">английского</div>
-        <div class="msg" id="c-msg"></div>
-        <div class="nm"><div><span>Кому</span><b id="c-to"></b></div><div><span>От кого</span><b id="c-from"></b></div></div></div>
-        <div class="strip"><div class="st"><b>Чтобы начать, напиши в Telegram @chilleducation</b><span id="c-s1"></span><span id="c-s2"></span></div><img class="qr" id="c-qr" alt=""></div>
-      </div>
+      <div class="cert" id="cert"></div>
       <p class="term" id="term">Сертификат действует 12 месяцев с покупки</p>
       <p>Начать уроки можно в любой день этого срока. Имена можно не указывать: впишешь их позже от руки.</p>
     </div>
@@ -309,7 +304,7 @@
   </footer>
 </main>
 
-<script src="cert.js?v=2"></script>
+<script src="cert.js?v=3"></script>
 <script>
 // Цены те же, что у пакетов Chill Basic / Plus / Pro на главной и в pay.html
 const PACKS = [
@@ -336,18 +331,12 @@ $('designs').innerHTML = DESIGNS.map((d, i) => `
 $('g-msg').value = DESIGNS[0].msg;
 
 function render() {
-  const d = DESIGNS[design];
-  $('cert').dataset.d = d.id;
-  $('c-msg').textContent = $('g-msg').value.trim();
-  $('c-msg').classList.toggle('long', $('g-msg').value.trim().length > 58);
+  drawCert($('cert'), { d: DESIGNS[design].id, n: parseInt(PACKS[pack].n), to: $('g-to').value.trim(), from: $('g-from').value.trim(), msg: $('g-msg').value.trim() });
   document.querySelectorAll('#packs .pr').forEach((el, i) => el.textContent = PACKS[i].price[cur]);
   document.querySelectorAll('#cur button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === cur));
   $('pay').textContent = 'Оплатить ' + PACKS[pack].price[cur].replace(/ /g, '\u00a0');
   $('usd').hidden = cur !== 'USD';
   $('usd').textContent = 'Мы казахстанская компания, поэтому на странице оплаты сумма будет в тенге: ' + PACKS[pack].price.KZT.replace(/ /g, '\u00a0') + '.';
-  $('c-num').textContent = PACKS[pack].n;
-  $('c-to').textContent = $('g-to').value.trim();
-  $('c-from').textContent = $('g-from').value.trim();
 }
 render();
 document.querySelectorAll('#cur button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.c; render(); }));
@@ -356,8 +345,6 @@ document.querySelectorAll('input[name=design]').forEach(r => r.addEventListener(
   design = +r.value;
   const d = DESIGNS[design];
   if (!ownMsg) $('g-msg').value = d.msg;
-  $('c-art').src = d.id + '.webp';
-  $('c-logo').src = design < 2 ? '../halloween/img/logo-light.webp' : '../img/logo.png';
   $('cert').classList.remove('swap'); void $('cert').offsetWidth; $('cert').classList.add('swap');
   render(); ev('gift_design', { design: d.id });
 }));
@@ -465,17 +452,13 @@ const qr = text => (qrLib = qrLib || new Promise((ok, no) => { const s = documen
 
 function ready(token, g, fresh) {
   waiting = ''; clearTimeout(timer); clearTimeout(auto);
-  const k = Math.max(0, DESIGNS.findIndex(d => d.id === g.design)), d = DESIGNS[k];
+  const d = (DESIGNS.find(x => x.id === g.design) || DESIGNS[0]).id;
   const till = new Date(g.till + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.?$/, '');
-  $('cert').dataset.d = d.id; $('c-art').src = d.id + '.webp'; $('c-logo').src = k < 2 ? '../halloween/img/logo-light.webp' : '../img/logo.png';
-  $('c-num').textContent = g.n === 4 ? '4 урока' : g.n + ' уроков';
-  $('c-no').textContent = ' № ' + g.no;
-  $('c-msg').textContent = g.msg; $('c-msg').classList.toggle('long', g.msg.length > 58);
-  $('c-to').textContent = g.to; $('c-from').textContent = g.from;
   const link = 'https://chill.education/gift/#c=' + token, mine = fresh || window.certOwn;
-  $('c-s1').textContent = 'Назови номер ' + g.no + ' или наведи камеру на QR-код'; $('c-s2').textContent = 'Действует до ' + till;
-  $('cert').classList.add('got');
-  const qrReady = qr(link).then(src => { $('c-qr').src = src; return $('c-qr').decode(); }).catch(() => { $('c-qr').remove(); $('c-s1').textContent = 'Назови номер ' + g.no; });
+  const card = { d, n: g.n, to: g.to, from: g.from, msg: g.msg, no: g.no, till };
+  drawCert($('cert'), card);
+  // QR-код рисуется чуть позже; без него сертификат тоже рабочий: на нём есть номер и адрес в Telegram
+  const qrReady = qr(link).then(src => { drawCert($('cert'), { ...card, qr: src }); return $('cert').querySelector('.qr').decode(); }).catch(() => {});
   $('term').textContent = 'Действует до ' + till;
   $('term').nextElementSibling.textContent = mine ? 'Чтобы начать уроки, получатель пишет нам в Telegram @chilleducation и называет номер ' + g.no + '.' : 'Начать можно в любой день до этой даты.';
   $('order').classList.add('ready'); document.documentElement.classList.toggle('forme', !mine); document.title = 'Сертификат № ' + g.no + ' — Chat & Chill';
