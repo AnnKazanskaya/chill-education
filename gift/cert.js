@@ -9,11 +9,14 @@ async function picture(card0) {
   try {
     const card = box.firstChild, o = card.getBoundingClientRect(), cv = document.createElement('canvas'), g = cv.getContext('2d');
     cv.width = W; cv.height = H;
-    await Promise.all([...card.querySelectorAll('img')].map(i => i.decode()));
+    await Promise.all([...card.querySelectorAll('img')].filter(i => i.getAttribute('src')).map(i => i.decode()));
     const [cy, c1, c2, stop] = BG[card.dataset.d], x = W * .78, y = H * cy;
     const gr = g.createRadialGradient(x, y, 0, x, y, Math.hypot(Math.max(x, W - x), Math.max(y, H - y)));
     gr.addColorStop(0, c1); gr.addColorStop(stop, c2); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    const st = card.querySelector('.strip');
+    if (st && st.offsetHeight) { const r = st.getBoundingClientRect(); g.fillStyle = getComputedStyle(st).backgroundColor; g.fillRect(r.left - o.left, r.top - o.top, r.width, r.height + 1); }
     for (const im of card.querySelectorAll('img')) {
+      if (!im.naturalWidth) continue;
       const r = im.getBoundingClientRect(), k = Math.min(r.width / im.naturalWidth, r.height / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
       g.drawImage(im, r.left - o.left + (r.width - w) / 2, r.top - o.top + (r.height - h) / 2, w, h);
     }

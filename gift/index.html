@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* Личный ключ сертификата сразу убираем из адреса: его не увидят ни счётчик, ни тот, кто смотрит на экран */
-(function(){var m=/^#c=([0-9a-f-]{36})$/i.exec(location.hash);window.certKey=m?m[1]:'';try{if(m)sessionStorage.setItem('chill_cert',m[1]);else window.certKey=sessionStorage.getItem('chill_cert')||''}catch(e){}if(location.hash.indexOf('#c=')===0)history.replaceState(null,'',location.pathname+location.search)})()</script>
+(function(){var m=/^#c=([0-9a-f-]{36})$/i.exec(location.hash);window.certKey=m?m[1]:'';window.certOwn=false;try{if(m){sessionStorage.setItem('chill_cert',m[1]);sessionStorage.removeItem('chill_own')}else{window.certKey=sessionStorage.getItem('chill_cert')||'';window.certOwn=!!window.certKey&&sessionStorage.getItem('chill_own')===window.certKey}}catch(e){}if(window.certKey&&!window.certOwn)document.documentElement.classList.add('forme');if(location.hash.indexOf('#c=')===0)history.replaceState(null,'',location.pathname+location.search)})()</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZ42G8JVS3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WZ42G8JVS3');</script>
 <title>Подарочные сертификаты на английский — Chat &amp; Chill</title>
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cert.css?v=4">
+<link rel="stylesheet" href="cert.css?v=5">
 <style>
   :root{--ink:#1A1E33;--soft:#5A5F7D;--blue:#2440D9;--night:#16236B;--orange:#FF7A1A;--bg:#EEF0FB;--line:#DDE1F3}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -118,6 +118,7 @@
   .err{color:#C42323;font-size:15px;line-height:1.5;margin-top:14px}
   .note{font-size:14px;line-height:1.5;color:var(--soft);margin-top:14px}
   .note a{color:var(--blue)}
+  .lnk{border:none;background:none;padding:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer}
   .done .btn{display:block;margin:22px 0 18px}
   .done .no{display:inline-block;background:var(--bg);color:var(--ink);font-weight:800;padding:3px 10px;border-radius:8px;white-space:nowrap}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
@@ -132,6 +133,14 @@
   .side .term{font-weight:800;font-size:18px;line-height:1.35;color:var(--ink)}
   .side .term+p{margin-top:6px}
   .done{background:#fff;border-radius:24px;padding:36px 32px}
+  html:not(.forme) .for-me,.forme .for-buy{display:none}
+  .forme #formbox:not(:has(.done)) form,.forme .head .cur{display:none}
+  .go{display:block;width:100%;font-size:19px;padding:20px}
+  .next{list-style:none;counter-reset:n;display:grid;gap:16px;margin:4px 0 24px}
+  .next li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;font-size:17px;line-height:1.45}
+  .next li::before{content:counter(n);width:34px;height:34px;border-radius:50%;background:#EEF1FF;color:var(--blue);font:900 18px/34px 'Nunito',sans-serif;text-align:center}
+  .draft{background:var(--bg);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15px!important;line-height:1.5}
+  .draft b{display:block;color:var(--ink);margin-bottom:2px}
   .done:focus{outline:none}
   .done h3{font-size:28px;letter-spacing:-.5px;margin-bottom:10px}
   .done p{font-size:17px;line-height:1.55;color:var(--soft)}
@@ -198,9 +207,12 @@
   </header>
   <div class="wrap hero-grid">
     <div>
-      <h1>Подари английский на Новый год и Рождество</h1>
-      <p>Сертификат на уроки 1-на-1 в онлайн-школе Chat &amp; Chill. С праздничным котом и твоим поздравлением.</p>
-      <a href="#order" class="btn">Собрать сертификат</a>
+      <h1 class="for-me">Тебе подарили уроки английского!</h1>
+      <p class="for-me">Нажми на коробку, внутри твой сертификат. А ниже написано, как начать заниматься.</p>
+      <a href="#order" class="btn for-me">Смотреть сертификат</a>
+      <h1 class="for-buy">Подари английский на Новый год и Рождество</h1>
+      <p class="for-buy">Сертификат на уроки 1-на-1 в онлайн-школе Chat &amp; Chill. С праздничным котом и твоим поздравлением.</p>
+      <a href="#order" class="btn for-buy">Собрать сертификат</a>
     </div>
     <button type="button" class="stage" id="stage" aria-label="Открыть подарок">
       <span class="shade"></span>
@@ -271,14 +283,15 @@
         <div class="bg"></div><img class="art" id="c-art" src="santa.webp" alt="">
         <div class="in"><img class="lg" id="c-logo" src="../halloween/img/logo-light.webp" alt=""><div class="kind">Подарочный сертификат<span id="c-no"></span></div><div class="num" id="c-num"></div><div class="of">английского</div>
         <div class="msg" id="c-msg"></div>
-        <div class="nm"><div><span>Кому</span><b id="c-to"></b></div><div><span>От кого</span><b id="c-from"></b></div></div><div class="ft" id="c-ft" hidden></div></div>
+        <div class="nm"><div><span>Кому</span><b id="c-to"></b></div><div><span>От кого</span><b id="c-from"></b></div></div></div>
+        <div class="strip"><div class="st"><b>Чтобы начать, напиши в Telegram @chilleducation</b><span id="c-s1"></span><span id="c-s2"></span></div><img class="qr" id="c-qr" alt=""></div>
       </div>
       <p class="term" id="term">Сертификат действует 12 месяцев с покупки</p>
       <p>Начать уроки можно в любой день этого срока. Имена можно не указывать: впишешь их позже от руки.</p>
     </div>
   </section>
 
-  <section class="how">
+  <section class="how for-buy">
     <img class="bus" src="globe.webp" alt="" loading="lazy">
     <h2>Как подарить</h2>
     <ol>
@@ -296,7 +309,7 @@
   </footer>
 </main>
 
-<script src="cert.js?v=1"></script>
+<script src="cert.js?v=2"></script>
 <script>
 // Цены те же, что у пакетов Chill Basic / Plus / Pro на главной и в pay.html
 const PACKS = [
@@ -373,7 +386,7 @@ const PAY_URL = /^https:\/\/(auth\.robokassa\.ru|([a-z0-9-]+\.)*tiptoppay\.kz)\/
 const money = t => t.replace(/ /g, '\u00a0');
 const keep = { get() { try { return JSON.parse(localStorage.getItem('chill_gift') || 'null'); } catch (e) { return null; } }, set(v) { try { v ? localStorage.setItem('chill_gift', JSON.stringify(v)) : localStorage.removeItem('chill_gift'); } catch (e) {} } };
 const ask = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined });
-function panel(html) { $('formbox').innerHTML = '<div class="done" role="status" tabindex="-1">' + html + '</div>'; $('formbox').firstChild.focus({ preventScroll: true }); $('order').scrollIntoView(); }
+function panel(html, quiet) { $('formbox').innerHTML = '<div class="done" role="status" tabindex="-1">' + html + '</div>'; if (!quiet) { $('formbox').firstChild.focus({ preventScroll: true }); $('order').scrollIntoView(); } }
 
 $('gift').addEventListener('submit', async e => {
   e.preventDefault();
@@ -441,6 +454,15 @@ async function poll(t0) {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (waiting) poll(Date.now()); else if (!$('order').classList.contains('ready')) paidBefore(); });
 
+// QR-код со ссылкой на подарок. Библиотека нужна только здесь, поэтому грузится при показе сертификата
+let qrLib = null;
+const qr = text => (qrLib = qrLib || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'qr.js?v=1'; s.onload = ok; s.onerror = no; document.head.append(s); })).then(() => {
+  const q = qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(), m = 2, w = n + m * 2; let d = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + m} ${y + m}h1v1h-1z`;
+  return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w * 10}" height="${w * 10}" viewBox="0 0 ${w} ${w}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${w}v${w}H0z"/><path d="${d}"/></svg>`);
+});
+
 function ready(token, g, fresh) {
   waiting = ''; clearTimeout(timer); clearTimeout(auto);
   const k = Math.max(0, DESIGNS.findIndex(d => d.id === g.design)), d = DESIGNS[k];
@@ -450,25 +472,43 @@ function ready(token, g, fresh) {
   $('c-no').textContent = ' № ' + g.no;
   $('c-msg').textContent = g.msg; $('c-msg').classList.toggle('long', g.msg.length > 58);
   $('c-to').textContent = g.to; $('c-from').textContent = g.from;
-  $('c-ft').textContent = 'Чтобы начать, напиши нам в Telegram: @chilleducation. Действует до ' + till; $('c-ft').hidden = false;
+  const link = 'https://chill.education/gift/#c=' + token, mine = fresh || window.certOwn;
+  $('c-s1').textContent = 'Назови номер ' + g.no + ' или наведи камеру на QR-код'; $('c-s2').textContent = 'Действует до ' + till;
+  $('cert').classList.add('got');
+  const qrReady = qr(link).then(src => { $('c-qr').src = src; return $('c-qr').decode(); }).catch(() => { $('c-qr').remove(); $('c-s1').textContent = 'Назови номер ' + g.no; });
   $('term').textContent = 'Действует до ' + till;
-  $('term').nextElementSibling.textContent = 'Чтобы начать уроки, получателю нужно написать нам в Telegram @chilleducation и назвать номер ' + g.no + '.';
-  $('order').classList.add('ready'); document.title = 'Сертификат № ' + g.no + ' — Chat & Chill';
-  document.querySelector('.order h2').textContent = fresh ? 'Оплата прошла, сертификат готов!' : 'Подарочный сертификат';
-  const link = 'https://chill.education/gift/#c=' + token;
-  panel(`<h3>Сертификат №\u00a0${g.no}</h3>
-    <p>${g.n === 4 ? '4 урока' : g.n + ' уроков'} английского 1-на-1. Сохрани картинку или отправь ссылку получателю.</p>
-    <div class="row2"><button type="button" class="btn" id="s-png">Скачать картинку</button><button type="button" class="btn sec" id="s-pdf">Сохранить в PDF</button></div>
+  $('term').nextElementSibling.textContent = mine ? 'Чтобы начать уроки, получатель пишет нам в Telegram @chilleducation и называет номер ' + g.no + '.' : 'Начать можно в любой день до этой даты.';
+  $('order').classList.add('ready'); document.documentElement.classList.toggle('forme', !mine); document.title = 'Сертификат № ' + g.no + ' — Chat & Chill';
+  const less = g.n === 4 ? '4 урока' : g.n + ' уроков', files = `<div class="row2"><button type="button" class="btn${mine ? '' : ' sec'}" id="s-png">Скачать картинку</button><button type="button" class="btn sec" id="s-pdf">Сохранить в PDF</button></div>`;
+  document.querySelector('.order h2').textContent = fresh ? 'Оплата прошла, сертификат готов!' : mine ? 'Твой сертификат готов' : less + ' английского для тебя';
+  if (mine) panel(`<h3>Сертификат №\u00a0${g.no}</h3>
+    <p>${less} английского 1-на-1. Отправь получателю ссылку: он откроет коробку с подарком и увидит, как начать уроки. Или скачай сертификат и распечатай.</p>
+    ${files}
     <div class="row2" style="grid-template-columns:1fr;margin-top:12px"><button type="button" class="btn sec" id="s-link">Скопировать ссылку</button></div>
-    <p class="note" id="s-say" role="status">Ссылка открывает этот же сертификат, её можно сохранить себе.</p>
+    <p class="note" id="s-say" role="status">Сохрани ссылку и себе: по ней сертификат всегда можно открыть снова.</p>
     <p class="note"><a href="./" id="s-new">Собрать ещё один сертификат</a></p>`);
+  else {
+    const hi = `Привет! Мне подарили сертификат № ${g.no}, ${less}. Хочу начать заниматься.`;
+    panel(`<h3>Как начать</h3>
+    <ol class="next"><li>Нажми кнопку: откроется Telegram с готовым сообщением. Отправь его нам.</li><li>Мы спросим про твой уровень и цели.</li><li>Подберём преподавателя и удобное время.</li></ol>
+    <a class="btn go" id="s-go" target="_blank" rel="noopener">Начать уроки</a>
+    <p class="draft"><b>Сообщение уже написано:</b>${hi}</p>
+    <p class="note">Сообщение не подставилось или нет Telegram? <button type="button" class="lnk" id="s-copy">Скопируй текст</button> и отправь его @chilleducation или на <a id="s-mail">support@chill.education</a>.</p>
+    ${files}
+    <p class="note" id="s-say" role="status">Английский с нуля тоже подойдёт: уроки проходят один на один, в твоём темпе.</p>`, true);
+    $('s-go').href = 'https://t.me/chilleducation?text=' + encodeURIComponent(hi);
+    $('s-mail').href = 'mailto:support@chill.education?subject=' + encodeURIComponent('Сертификат № ' + g.no) + '&body=' + encodeURIComponent(hi);
+    $('s-go').addEventListener('click', () => ev('gift_activate'));
+    $('s-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(hi); $('s-copy').textContent = 'Текст скопирован'; } catch (x) { say('Скопируй текст сообщения вручную, он выше.'); } });
+    auto = calm ? 0 : setTimeout(openBox, 6000);
+  }
   const say = t => { if (t) $('s-say').textContent = t; };
-  $('s-png').addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; say('Готовим картинку…'); try { say(await savePicture($('cert'), 'sertifikat-' + g.no) || 'Картинку можно скачать ещё раз.'); } catch (x) { say('Картинка не получилась. Сохрани PDF или сделай снимок экрана.'); } b.disabled = false; });
-  $('s-pdf').addEventListener('click', () => print());
-  $('s-link').addEventListener('click', async () => { try { await navigator.clipboard.writeText(link); say('Ссылка скопирована.'); } catch (x) { say(link); } });
-  $('s-new').addEventListener('click', e => { e.preventDefault(); try { sessionStorage.removeItem('chill_cert'); } catch (x) {} location.reload(); });
+  $('s-png').addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; say('Готовим картинку…'); try { await qrReady; say(await savePicture($('cert'), 'sertifikat-' + g.no) || 'Картинку можно скачать ещё раз.'); } catch (x) { say('Картинка не получилась. Сохрани PDF или сделай снимок экрана.'); } b.disabled = false; });
+  $('s-pdf').addEventListener('click', async () => { await qrReady; print(); });
+  if (mine) $('s-link').addEventListener('click', async () => { try { await navigator.clipboard.writeText(link); say('Ссылка скопирована.'); } catch (x) { say(link); } });
+  if (mine) $('s-new').addEventListener('click', e => { e.preventDefault(); try { sessionStorage.removeItem('chill_cert'); sessionStorage.removeItem('chill_own'); } catch (x) {} location.reload(); });
   // ключ помним до закрытия вкладки: страницу можно обновить. Остальные неоплаченные заказы не теряем
-  try { sessionStorage.setItem('chill_cert', token); } catch (e) {}
+  try { sessionStorage.setItem('chill_cert', token); if (mine) sessionStorage.setItem('chill_own', token); } catch (e) {}
   const rest = fresh && keep.get(), left = rest ? [rest.token, ...(rest.old || [])].filter(t => t !== token).slice(0, 4) : null;
   if (fresh) keep.set(left && left.length ? { ...rest, token: left[0], old: left.slice(1), again: 1 } : null);
   if (fresh) { ev('purchase', { transaction_id: String(g.no), items: [{ item_name: 'Сертификат ' + g.n }] }); $('cert').classList.add('swap'); setTimeout(() => burst($('cert')), 500); }
@@ -477,7 +517,7 @@ function ready(token, g, fresh) {
 // пришли по ссылке на сертификат или вернулись после оплаты
 async function resume() {
   const key = window.certKey, g = keep.get();
-  if (key) { try { const r = await ask('/status', { token: key }), c = await r.json(); if (c.paid) return ready(key, c, false); } catch (e) {} try { sessionStorage.removeItem('chill_cert'); } catch (e) {} $('err').textContent = 'Сертификат по этой ссылке не нашёлся. Проверь ссылку или напиши нам в Telegram.'; $('err').hidden = false; $('order').scrollIntoView(); return; }
+  if (key) { try { const r = await ask('/status', { token: key }), c = await r.json(); if (c.paid) return ready(key, c, false); } catch (e) {} try { sessionStorage.removeItem('chill_cert'); } catch (e) {} document.documentElement.classList.remove('forme'); $('err').textContent = 'Сертификат по этой ссылке не нашёлся. Проверь ссылку или напиши нам в Telegram.'; $('err').hidden = false; $('order').scrollIntoView(); return; }
   if (g && Date.now() - g.ts > 30 * 864e5) return keep.set(null);
   if (g && g.again) paidBefore(); else if (g) waitPay();
 }
@@ -630,7 +670,11 @@ if (calm) {
   // кто не нажал, всё равно увидит кота
   auto = setTimeout(openBox, 6000);
 }
-stage.addEventListener('click', () => openBox(true));
+stage.addEventListener('click', () => {
+  openBox(true);
+  // получатель открыл подарок: после прыжка кота показываем сам сертификат
+  if (document.documentElement.classList.contains('forme')) setTimeout(() => { if ($('order').getBoundingClientRect().top > innerHeight * .4) $('order').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }, calm ? 0 : 2300);
+});
 resume();
 </script>
 </body>

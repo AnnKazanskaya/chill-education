@@ -21,3 +21,14 @@
 /* карточка на узком телефоне: длинное поздравление помещается целиком */
 @container (max-width:370px){.cert .lg{height:5.6cqw}.cert .kind{margin-top:1.2cqw}.cert .msg{margin-top:1.2cqw}.cert .msg.long{font-size:8.5px;line-height:1.28}.cert .nm{gap:.3cqw}.cert .ft{margin-top:.8cqw}}
 @container (max-width:300px){.cert .kind{font-size:8.5px}.cert .msg.long{font-size:7.6px;-webkit-line-clamp:4}}
+/* выданный сертификат: снизу белая полоса, где написано, как начать, и QR-код на страницу подарка */
+.cert .strip{display:none}
+.cert.got .strip{position:absolute;left:0;right:0;bottom:0;height:15.6cqw;background:#fff;color:#1A1E33;display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:0 2.2cqw 0 5.5cqw}
+.cert.got .st{display:flex;flex-direction:column;gap:.5cqw;min-width:0}
+.cert.got .st b{font-weight:800;font-size:3cqw;line-height:1.25}
+.cert.got .st span{font-weight:600;font-size:2.4cqw;line-height:1.3;color:#3A3F5C}
+.cert.got .qr{flex:none;width:13.4cqw;height:13.4cqw}
+.cert.got .in{top:3.4cqw;bottom:17cqw}
+.cert.got .art{top:2cqw;height:43.5cqw;transform:none}
+.cert.got .lg{height:5.4cqw}.cert.got .kind{margin-top:1.2cqw}.cert.got .num{font-size:8cqw}.cert.got .of{font-size:4cqw}.cert.got .msg{margin-top:1.2cqw}
+@container (max-width:420px){.got .lg{height:4.6cqw!important}.got .num{font-size:7.4cqw!important}.got .kind{font-size:2.7cqw!important;margin-top:.8cqw!important}.got .msg,.got .nm div{font-size:2.5cqw!important}.got .msg.long{font-size:2.25cqw!important}.got .nm span{min-width:0!important}}
