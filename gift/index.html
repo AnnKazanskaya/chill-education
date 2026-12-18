@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Личный ключ сертификата сразу убираем из адреса: его не увидят ни счётчик, ни тот, кто смотрит на экран */
+(function(){var m=/^#c=([0-9a-f-]{36})$/i.exec(location.hash);window.certKey=m?m[1]:'';try{if(m)sessionStorage.setItem('chill_cert',m[1]);else window.certKey=sessionStorage.getItem('chill_cert')||''}catch(e){}if(location.hash.indexOf('#c=')===0)history.replaceState(null,'',location.pathname+location.search)})()</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZ42G8JVS3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WZ42G8JVS3');</script>
 <title>Подарочные сертификаты на английский — Chat &amp; Chill</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Подари уроки английского на Новый год и Рождество: сертификаты на 4, 8 и 12 занятий 1-на-1 в онлайн-школе Chat &amp; Chill.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chat &amp; Chill">
@@ -21,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cert.css?v=3">
+<link rel="stylesheet" href="cert.css?v=4">
 <style>
   :root{--ink:#1A1E33;--soft:#5A5F7D;--blue:#2440D9;--night:#16236B;--orange:#FF7A1A;--bg:#EEF0FB;--line:#DDE1F3}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -117,11 +120,19 @@
   .note a{color:var(--blue)}
   .done .btn{display:block;margin:22px 0 18px}
   .done .no{display:inline-block;background:var(--bg);color:var(--ink);font-weight:800;padding:3px 10px;border-radius:8px;white-space:nowrap}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .done .row2 .btn{margin:0;padding:17px 12px}
+  .btn.sec{background:#fff;color:var(--blue);border:1px solid #C9D0F0;box-shadow:none}
+  .wait{display:flex;align-items:center;gap:12px;font-weight:700;margin:18px 0 6px}
+  .wait::before{content:'';flex:none;width:20px;height:20px;border-radius:50%;border:3px solid #D5DAF3;border-top-color:var(--blue);animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(1turn)}}
+  .ready .head .cur{display:none}
   .side{position:sticky;top:28px}
   .side p{font-size:15px;line-height:1.55;color:var(--soft);margin-top:22px}
   .side .term{font-weight:800;font-size:18px;line-height:1.35;color:var(--ink)}
   .side .term+p{margin-top:6px}
   .done{background:#fff;border-radius:24px;padding:36px 32px}
+  .done:focus{outline:none}
   .done h3{font-size:28px;letter-spacing:-.5px;margin-bottom:10px}
   .done p{font-size:17px;line-height:1.55;color:var(--soft)}
 
@@ -161,11 +172,19 @@
     .designs{gap:8px}
     .designs span{font-size:13px}
     .designs span i{border-radius:14px}
-    .how h2{max-width:60%}
+    .how h2{max-width:60%;font-size:clamp(25px,8vw,32px)}
     .how{border-radius:26px}
     footer span{margin-left:0}
   }
-  @media (prefers-reduced-motion:reduce){.garland .bulb,.side .cert.swap .art{animation:none!important}html{scroll-behavior:auto}}
+  @media (max-width:520px){.row2{grid-template-columns:1fr}}
+  @page{size:210mm 131.25mm;margin:0}
+  @media print{
+    body{background:none}
+    body>*:not(main),main>*:not(.order),.order>*:not(.side),.side>*:not(.cert){display:none!important}
+    main.wrap,.order{display:block;max-width:none;margin:0;padding:0}
+    .side .cert{width:210mm;border-radius:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  @media (prefers-reduced-motion:reduce){.wait::before{animation-duration:3s}.garland .bulb,.side .cert.swap .art{animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -242,7 +261,7 @@
         <label class="ok"><input type="checkbox" required><span>Я соглашаюсь с <a href="../policy.html" target="_blank" rel="noopener">политикой конфиденциальности</a> и даю <a href="../consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
         <button class="btn" type="submit" id="pay"></button>
         <p class="note" id="usd" hidden></p>
-        <p class="note">Оплачивая, ты принимаешь условия <a href="../offer.html" target="_blank" rel="noopener">публичной оферты</a>. Сертификат пришлём после оплаты туда, где тебе удобно.</p>
+        <p class="note">Оплачивая, ты принимаешь условия <a href="../offer.html" target="_blank" rel="noopener">публичной оферты</a>. Сертификат со своим номером появится здесь сразу после оплаты.</p>
         <p class="err" id="err" role="alert" hidden></p>
       </form>
     </div>
@@ -250,11 +269,11 @@
     <div class="side">
       <div class="cert" id="cert" data-d="santa">
         <div class="bg"></div><img class="art" id="c-art" src="santa.webp" alt="">
-        <div class="in"><img class="lg" id="c-logo" src="../halloween/img/logo-light.webp" alt=""><div class="kind">Подарочный сертификат</div><div class="num" id="c-num"></div><div class="of">английского</div>
+        <div class="in"><img class="lg" id="c-logo" src="../halloween/img/logo-light.webp" alt=""><div class="kind">Подарочный сертификат<span id="c-no"></span></div><div class="num" id="c-num"></div><div class="of">английского</div>
         <div class="msg" id="c-msg"></div>
-        <div class="nm"><div><span>Кому</span><b id="c-to"></b></div><div><span>От кого</span><b id="c-from"></b></div></div></div>
+        <div class="nm"><div><span>Кому</span><b id="c-to"></b></div><div><span>От кого</span><b id="c-from"></b></div></div><div class="ft" id="c-ft" hidden></div></div>
       </div>
-      <p class="term">Сертификат действует 12 месяцев с покупки</p>
+      <p class="term" id="term">Сертификат действует 12 месяцев с покупки</p>
       <p>Начать уроки можно в любой день этого срока. Имена можно не указывать: впишешь их позже от руки.</p>
     </div>
   </section>
@@ -264,7 +283,7 @@
     <h2>Как подарить</h2>
     <ol>
       <li><h3>Собери и оплати</h3><p>Выбери кота и число уроков, впиши поздравление и оплати картой.</p></li>
-      <li><h3>Получи сертификат</h3><p>Мы проверим оплату и пришлём его в Telegram, WhatsApp, MAX или SMS.</p></li>
+      <li><h3>Получи сертификат</h3><p>Он появится на этой странице сразу после оплаты, со своим номером. Скачай картинку или скопируй ссылку.</p></li>
       <li><h3>Подари</h3><p>Получатель напишет нам в течение 12 месяцев, мы определим уровень, подберём преподавателя и расписание.</p></li>
     </ol>
   </section>
@@ -277,15 +296,13 @@
   </footer>
 </main>
 
+<script src="cert.js?v=1"></script>
 <script>
 // Цены те же, что у пакетов Chill Basic / Plus / Pro на главной и в pay.html
 const PACKS = [
-  { n: '4 урока',   note: 'Попробовать и втянуться', price: { RUB: '10 000 ₽', KZT: '55 000 ₸', USD: '125 $' },
-    rub: 'https://auth.robokassa.ru/merchant/Invoice/IJ5CYQT_80qchN6GTH9gxQ', alt: 'https://c.tiptoppay.kz/payments/50c11d42c7564a398eaddd9606ef6cad' },
-  { n: '8 уроков',  note: 'Месяц по 2 урока в неделю', price: { RUB: '18 500 ₽', KZT: '100 000 ₸', USD: '225 $' },
-    rub: 'https://auth.robokassa.ru/merchant/Invoice/c0X_kCPw10GxbX0BI-C_zA', alt: 'https://c.tiptoppay.kz/payments/acd04eeb774c4f93aa65cf44e178ffdd' },
-  { n: '12 уроков', note: 'Месяц по 3 урока в неделю', price: { RUB: '24 000 ₽', KZT: '130 000 ₸', USD: '290 $' },
-    rub: 'https://auth.robokassa.ru/merchant/Invoice/u2elBhEeyEKnsw4ucnqlPw', alt: 'https://c.tiptoppay.kz/payments/2004691b4c21403380f2d79dab49a30e' },
+  { n: '4 урока',   note: 'Попробовать и втянуться', price: { RUB: '10 000 ₽', KZT: '55 000 ₸', USD: '125 $' } },
+  { n: '8 уроков',  note: 'Месяц по 2 урока в неделю', price: { RUB: '18 500 ₽', KZT: '100 000 ₸', USD: '225 $' } },
+  { n: '12 уроков', note: 'Месяц по 3 урока в неделю', price: { RUB: '24 000 ₽', KZT: '130 000 ₸', USD: '290 $' } },
 ];
 const DESIGNS = [
   { id: 'santa',  n: 'Дед Мороз',      msg: 'Ho-ho-ho! В новом году заговорим на английском.' },
@@ -293,7 +310,6 @@ const DESIGNS = [
   { id: 'globe',  n: 'В снежном шаре', msg: 'Пусть в новом году сбудется мечта свободно заговорить.' },
   { id: 'bus',    n: 'В Лондоне',      msg: 'See you in London! Подарок для будущих путешествий.' },
 ];
-const LEAD_URL = 'https://api.chill.education/functions/v1/site-lead';
 const $ = id => document.getElementById(id);
 const ev = (n, p) => { try { gtag('event', n, p); } catch (e) {} };
 let cur = 'RUB', pack = 1, design = 0, ownMsg = false;
@@ -349,57 +365,122 @@ try {
   UTM.forEach(k => { if (q.get(k)) u[k] = q.get(k); });
   if (Object.keys(u).length) localStorage.setItem('chill_utm', JSON.stringify({ utm: u, ts: Date.now() }));
 } catch (e) {}
-function utmLines() {
-  try {
-    const s = JSON.parse(localStorage.getItem('chill_utm') || 'null');
-    if (s && Date.now() - s.ts < 7 * 864e5) return UTM.filter(k => s.utm[k]).map(k => '\nUTM ' + k.slice(4) + ': ' + s.utm[k]).join('');
-  } catch (e) {}
-  return '';
-}
-
-// Данные сертификата для менеджера едут в ссылке после «#»: эта часть адреса на сервер не уходит
-const pack64 = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-// шесть цифр: легко продиктовать получателю
-const orderNo = () => String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
-const yearFrom = () => { const t = new Date(); t.setFullYear(t.getFullYear() + 1); return t.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.?$/, ''); };
+// ---------- заказ, оплата, выдача ----------
+// Сервер создаёт заказ и личную ссылку на оплату. Когда платёжный сервис подтвердит деньги, сервер выдаёт номер,
+// а эта страница сразу показывает готовый сертификат. Ключ заказа хранится в браузере: вкладку можно закрыть и вернуться.
+const API = 'https://api.chill.education/functions/v1/gift';
+const PAY_URL = /^https:\/\/(auth\.robokassa\.ru|([a-z0-9-]+\.)*tiptoppay\.kz)\//;
+const money = t => t.replace(/ /g, '\u00a0');
+const keep = { get() { try { return JSON.parse(localStorage.getItem('chill_gift') || 'null'); } catch (e) { return null; } }, set(v) { try { v ? localStorage.setItem('chill_gift', JSON.stringify(v)) : localStorage.removeItem('chill_gift'); } catch (e) {} } };
+const ask = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined });
+function panel(html) { $('formbox').innerHTML = '<div class="done" role="status" tabindex="-1">' + html + '</div>'; $('formbox').firstChild.focus({ preventScroll: true }); $('order').scrollIntoView(); }
 
 $('gift').addEventListener('submit', async e => {
   e.preventDefault();
-  const btn = $('pay'), p = PACKS[pack], url = cur === 'RUB' ? p.rub : p.alt;
+  const btn = $('pay'), p = PACKS[pack];
   const name = $('g-name').value.trim(), contact = $('g-contact').value.trim();
   const via = document.querySelector('input[name=via]:checked').value;
   const to = $('g-to').value.trim(), from = $('g-from').value.trim(), msg = $('g-msg').value.trim();
+  const fail = t => { $('err').innerHTML = t; $('err').hidden = false; };
   $('err').hidden = true;
-  if (!name || !contact) { $('err').textContent = 'Заполни имя и контакт, чтобы мы могли прислать сертификат.'; $('err').hidden = false; return; }
-  // вкладку открываем сразу по нажатию, иначе браузер её заблокирует; адрес оплаты ставим, когда заказ принят
+  if (!name || contact.length < 3) return fail('Заполни имя и контакт: по ним мы найдём заказ, если что-то пойдёт не так.');
+  // вкладку открываем сразу по нажатию, иначе браузер её заблокирует; адрес оплаты ставим, когда заказ создан
   let tab = null;
   try { tab = window.open('', '_blank'); tab.document.title = 'Открываем оплату'; tab.document.body.textContent = 'Открываем страницу оплаты…'; } catch (x) {}
   btn.disabled = true; btn.textContent = 'Оформляем…';
-  const no = orderNo(), phone = contact + ' (' + via + ')';
-  const link = 'https://chill.education/gift/make/#' + pack64({ d: DESIGNS[design].id, n: p.n, to, from, msg, no, till: yearFrom() });
-  const text = '🎁 Подарочный сертификат № ' + no + ': переходит к оплате\n📦 ' + p.n + ' · ' + p.price[cur] + ' (' + (cur === 'RUB' ? 'Робокасса' : 'TipTop Pay') + ')\n👤 Имя: ' + name + '\n📞 Контакт: ' + phone +
-    (to ? '\n🎄 Кому: ' + to : '') + (from ? '\n✍️ От кого: ' + from : '') + '\n🐱 Дизайн: ' + DESIGNS[design].n + (msg ? '\n💌 Поздравление: ' + msg : '') +
-    '\n📍 Источник: Страница сертификатов' + utmLines() +
-    '\n\nКогда придёт оплата на эту сумму, открой готовый сертификат и отправь покупателю:\n' + link;
-  try {
-    const r = await fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, src: 'Сертификаты', name, phone }) });
-    if (!r.ok) throw new Error(r.status);
-    ev('gift_lead', { pack: p.n, currency: cur, design: DESIGNS[design].id });
-    $('formbox').innerHTML = `<div class="done" role="status" tabindex="-1"><h3>Осталось оплатить</h3>
-      <p>Номер заказа <span class="no">${no}</span></p>
-      <a class="btn" href="${url}" target="_blank" rel="noopener">Оплатить ${p.price[cur].replace(/ /g, '\u00a0')}</a>
-      <p>Если страница оплаты уже открылась в новой вкладке, заплати там. ${via === 'SMS' ? 'Мы проверим оплату и спросим по SMS, куда прислать сертификат.' : 'Мы проверим оплату и пришлём сертификат в ' + via + '.'}</p>
-      <p class="note">Что-то не так? Напиши нам в <a href="https://t.me/chilleducation">Telegram</a> и назови номер заказа.</p></div>`;
-    $('formbox').firstChild.focus({ preventScroll: true });
-    $('order').scrollIntoView();
-    if (tab) { try { tab.opener = null; } catch (x) {} tab.location.replace(url); }
-  } catch (x) {
-    if (tab) tab.close();
-    btn.disabled = false; render();
-    $('err').innerHTML = 'Заказ не отправился, оплату пока не открываем. Попробуй ещё раз или напиши нам в <a href="https://t.me/chilleducation">Telegram</a>.';
-    $('err').hidden = false;
-  }
+  const stop = t => { if (tab) tab.close(); btn.disabled = false; render(); fail(t); };
+  let r, o;
+  try { r = await ask('/start', { cur, design: DESIGNS[design].id, n: parseInt(p.n), to, from, msg, name, contact, via }); o = await r.json(); } catch (x) { return stop('Не получилось создать заказ, деньги не списаны. Проверь связь и попробуй ещё раз или напиши нам в <a href="https://t.me/chilleducation">Telegram</a>.'); }
+  if (!r.ok || !PAY_URL.test(o.url || '')) return stop(r.status === 429 || r.status === 400 ? String(o.error || 'Проверь данные').replace(/[<>&]/g, '') + '.' : 'Не получилось создать заказ, деньги не списаны. Попробуй ещё раз или напиши нам в <a href="https://t.me/chilleducation">Telegram</a>.');
+  // сумму показываем ту, что назначил сервер; прежние неоплаченные заказы помним: вдруг оплатят старую вкладку
+  const prev = keep.get();
+  keep.set({ token: o.token, url: o.url, sum: Number(o.amount).toLocaleString('ru-RU') + (o.cur === 'RUB' ? ' ₽' : ' ₸'), ts: Date.now(), old: (prev ? [prev.token, ...(prev.old || [])] : []).slice(0, 4) });
+  ev('gift_lead', { pack: p.n, currency: cur, design: DESIGNS[design].id });
+  if (tab) { try { tab.opener = null; } catch (x) {} tab.location.replace(o.url); }
+  waitPay();
 });
+
+let timer = 0, waiting = '';
+function waitPay() {
+  const g = keep.get(); if (!g) return;
+  waiting = g.token;
+  panel(`<h3>Осталось оплатить</h3>
+    <p>Страница оплаты открывается в новой вкладке. Если её нет, нажми кнопку.</p>
+    <a class="btn" target="_blank" rel="noopener"></a>
+    <p class="wait">Ждём подтверждение оплаты</p>
+    <p>Как только деньги придут, здесь появится твой сертификат. Обычно это занимает меньше минуты.</p>
+    <p class="note">Деньги списались, а сертификата нет больше 10 минут? Напиши нам в <a href="https://t.me/chilleducation">Telegram</a>. Хочешь что-то поменять? <a href="#order" id="again">Собрать заново</a></p>`);
+  const b = $('formbox').querySelector('.btn'); b.textContent = 'Оплатить ' + money(String(g.sum)); if (PAY_URL.test(g.url)) b.href = g.url;
+  $('again').addEventListener('click', e => { e.preventDefault(); waiting = ''; clearTimeout(timer); keep.set({ ...g, again: 1 }); location.reload(); });
+  poll(Date.now());
+}
+// оплатили один из прежних заказов: показываем его сертификат
+let oldAt = 0;
+async function paidBefore() {
+  const k = keep.get(); if (!k || Date.now() - oldAt < 15000) return false;
+  oldAt = Date.now();
+  for (const t of [...(k.again ? [k.token] : []), ...(k.old || [])]) {
+    try { const c = await (await ask('/status', { token: t })).json(); if (c.paid) { ready(t, c, true); return true; } } catch (e) {}
+  }
+  return false;
+}
+async function poll(t0) {
+  clearTimeout(timer);
+  const token = waiting; if (!token) return;
+  if (!document.hidden) {
+    try {
+      const r = await ask('/status', { token }), g = await r.json();
+      if (waiting !== token) return;
+      if (g.paid) return ready(token, g, true);
+      if (r.status === 404) { keep.set(null); waiting = ''; return location.reload(); }
+      if (await paidBefore()) return;
+    } catch (e) {}
+  }
+  // первые пять минут спрашиваем часто, потом реже
+  timer = setTimeout(() => poll(t0), Date.now() - t0 < 3e5 ? 3000 : 12000);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (waiting) poll(Date.now()); else if (!$('order').classList.contains('ready')) paidBefore(); });
+
+function ready(token, g, fresh) {
+  waiting = ''; clearTimeout(timer); clearTimeout(auto);
+  const k = Math.max(0, DESIGNS.findIndex(d => d.id === g.design)), d = DESIGNS[k];
+  const till = new Date(g.till + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*г\.?$/, '');
+  $('cert').dataset.d = d.id; $('c-art').src = d.id + '.webp'; $('c-logo').src = k < 2 ? '../halloween/img/logo-light.webp' : '../img/logo.png';
+  $('c-num').textContent = g.n === 4 ? '4 урока' : g.n + ' уроков';
+  $('c-no').textContent = ' № ' + g.no;
+  $('c-msg').textContent = g.msg; $('c-msg').classList.toggle('long', g.msg.length > 58);
+  $('c-to').textContent = g.to; $('c-from').textContent = g.from;
+  $('c-ft').textContent = 'Чтобы начать, напиши нам в Telegram: @chilleducation. Действует до ' + till; $('c-ft').hidden = false;
+  $('term').textContent = 'Действует до ' + till;
+  $('term').nextElementSibling.textContent = 'Чтобы начать уроки, получателю нужно написать нам в Telegram @chilleducation и назвать номер ' + g.no + '.';
+  $('order').classList.add('ready'); document.title = 'Сертификат № ' + g.no + ' — Chat & Chill';
+  document.querySelector('.order h2').textContent = fresh ? 'Оплата прошла, сертификат готов!' : 'Подарочный сертификат';
+  const link = 'https://chill.education/gift/#c=' + token;
+  panel(`<h3>Сертификат №\u00a0${g.no}</h3>
+    <p>${g.n === 4 ? '4 урока' : g.n + ' уроков'} английского 1-на-1. Сохрани картинку или отправь ссылку получателю.</p>
+    <div class="row2"><button type="button" class="btn" id="s-png">Скачать картинку</button><button type="button" class="btn sec" id="s-pdf">Сохранить в PDF</button></div>
+    <div class="row2" style="grid-template-columns:1fr;margin-top:12px"><button type="button" class="btn sec" id="s-link">Скопировать ссылку</button></div>
+    <p class="note" id="s-say" role="status">Ссылка открывает этот же сертификат, её можно сохранить себе.</p>
+    <p class="note"><a href="./" id="s-new">Собрать ещё один сертификат</a></p>`);
+  const say = t => { if (t) $('s-say').textContent = t; };
+  $('s-png').addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; say('Готовим картинку…'); try { say(await savePicture($('cert'), 'sertifikat-' + g.no) || 'Картинку можно скачать ещё раз.'); } catch (x) { say('Картинка не получилась. Сохрани PDF или сделай снимок экрана.'); } b.disabled = false; });
+  $('s-pdf').addEventListener('click', () => print());
+  $('s-link').addEventListener('click', async () => { try { await navigator.clipboard.writeText(link); say('Ссылка скопирована.'); } catch (x) { say(link); } });
+  $('s-new').addEventListener('click', e => { e.preventDefault(); try { sessionStorage.removeItem('chill_cert'); } catch (x) {} location.reload(); });
+  // ключ помним до закрытия вкладки: страницу можно обновить. Остальные неоплаченные заказы не теряем
+  try { sessionStorage.setItem('chill_cert', token); } catch (e) {}
+  const rest = fresh && keep.get(), left = rest ? [rest.token, ...(rest.old || [])].filter(t => t !== token).slice(0, 4) : null;
+  if (fresh) keep.set(left && left.length ? { ...rest, token: left[0], old: left.slice(1), again: 1 } : null);
+  if (fresh) { ev('purchase', { transaction_id: String(g.no), items: [{ item_name: 'Сертификат ' + g.n }] }); $('cert').classList.add('swap'); setTimeout(() => burst($('cert')), 500); }
+}
+
+// пришли по ссылке на сертификат или вернулись после оплаты
+async function resume() {
+  const key = window.certKey, g = keep.get();
+  if (key) { try { const r = await ask('/status', { token: key }), c = await r.json(); if (c.paid) return ready(key, c, false); } catch (e) {} try { sessionStorage.removeItem('chill_cert'); } catch (e) {} $('err').textContent = 'Сертификат по этой ссылке не нашёлся. Проверь ссылку или напиши нам в Telegram.'; $('err').hidden = false; $('order').scrollIntoView(); return; }
+  if (g && Date.now() - g.ts > 30 * 864e5) return keep.set(null);
+  if (g && g.again) paidBefore(); else if (g) waitPay();
+}
 
 // ---------- гирлянда, снег, коробка ----------
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -444,11 +525,23 @@ const burst = (() => {
   }
   new IntersectionObserver(e => { const v = e[0].isIntersecting; if (v && !on) { on = true; requestAnimationFrame(tick); } else if (!v) on = false; }).observe(cv);
   requestAnimationFrame(tick);
-  return () => {
+  return el => {
+    if (el) return party(el);
     const a = $('stage').getBoundingClientRect(), b = cv.getBoundingClientRect(), x = a.left - b.left + a.width / 2, y = a.top - b.top + a.height * .5;
     for (let i = 0; i < 90; i++) conf.push({ x, y, vx: (Math.random() - .5) * 15, vy: -4 - Math.random() * 10, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: ['#FFC94D', '#FF5A4E', '#fff', '#6EDB8F', '#FF9A47'][i % 5] });
   };
 })();
+
+// залп над готовым сертификатом
+function party(el) {
+  const a = el.getBoundingClientRect(), C = ['#FFC94D', '#FF5A4E', '#2440D9', '#6EDB8F', '#FF9A47'];
+  for (let i = 0; i < 70; i++) {
+    const b = document.createElement('i'), dx = (Math.random() - .5) * 620, up = 120 + Math.random() * 260;
+    b.style.cssText = `position:fixed;z-index:9;pointer-events:none;width:11px;height:7px;background:${C[i % 5]};left:${a.left + a.width / 2}px;top:${a.top + a.height / 2}px`;
+    document.body.append(b);
+    b.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx * .7}px,${-up}px) rotate(${dx}deg)`, opacity: 1, offset: .4, easing: 'ease-in' }, { transform: `translate(${dx}px,${innerHeight * .7}px) rotate(${dx * 4}deg)`, opacity: 0 }], { duration: 1700 + Math.random() * 900, easing: 'cubic-bezier(.1,.8,.4,1)' }).onfinish = () => b.remove();
+  }
+}
 
 const stage = $('stage');
 const part = c => stage.querySelector('.' + c);
@@ -538,6 +631,7 @@ if (calm) {
   auto = setTimeout(openBox, 6000);
 }
 stage.addEventListener('click', () => openBox(true));
+resume();
 </script>
 </body>
 </html>

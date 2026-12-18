@@ -18,3 +18,6 @@
 .cert[data-d=lights]{--cb:radial-gradient(circle at 78% 48%,#3C55D8,#121B5C 64%);--ca:#FFC94D;--cl:rgba(255,255,255,.45)}
 .cert[data-d=globe]{--cb:radial-gradient(circle at 78% 48%,#F6FBFF,#BBD9F4 70%);--ct:#1A1E33;--ca:#2440D9;--cl:rgba(26,30,51,.35)}
 .cert[data-d=bus]{--cb:radial-gradient(circle at 78% 52%,#FFE08A,#FFBE2E 68%);--ct:#1A1E33;--ca:#B40F1B;--cl:rgba(26,30,51,.4)}
+/* карточка на узком телефоне: длинное поздравление помещается целиком */
+@container (max-width:370px){.cert .lg{height:5.6cqw}.cert .kind{margin-top:1.2cqw}.cert .msg{margin-top:1.2cqw}.cert .msg.long{font-size:8.5px;line-height:1.28}.cert .nm{gap:.3cqw}.cert .ft{margin-top:.8cqw}}
+@container (max-width:300px){.cert .kind{font-size:8.5px}.cert .msg.long{font-size:7.6px;-webkit-line-clamp:4}}
