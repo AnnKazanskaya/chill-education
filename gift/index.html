@@ -310,7 +310,7 @@
   </footer>
 </main>
 
-<script src="../promo.js?v=3"></script>
+<script src="../promo.js?v=4"></script>
 <script src="cert.js?v=4"></script>
 <script>
 // Цены те же, что у пакетов Chill Basic / Plus / Pro на главной и в pay.html
@@ -347,7 +347,7 @@ function render() {
   document.querySelectorAll('#cur button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === cur));
   $('pay').textContent = 'Оплатить ' + (sale(pack) || PACKS[pack].price[cur]).replace(/ /g, '\u00a0');
   $('usd').hidden = cur !== 'USD';
-  $('usd').textContent = 'Мы казахстанская компания, поэтому на странице оплаты сумма будет в тенге: ' + PACKS[pack].price.KZT.replace(/ /g, '\u00a0') + '.';
+  $('usd').textContent = 'Мы казахстанская компания, поэтому на странице оплаты сумма будет в тенге: ' + (!$('g-old').checked && PROMO.gift(parseInt(PACKS[pack].n), 'KZT') || PACKS[pack].price.KZT).replace(/ /g, '\u00a0') + '.';
 }
 render();
 document.querySelectorAll('#cur button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.c; render(); }));
