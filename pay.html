@@ -61,7 +61,7 @@
       <div id="currency-switch" style="display:inline-flex;gap:4px;background:#fff;padding:5px;border-radius:14px;box-shadow:0 12px 30px -18px rgba(36,64,217,.35)"></div>
     </div>
 
-    <p id="promo-note" style="display:none;max-width:640px;margin:0 auto 26px;text-align:center;background:#FDE9EA;color:#8E1017;font-size:16px;line-height:1.5;font-weight:600;padding:13px 20px;border-radius:16px">🎄 Новогодняя скидка 20% новым ученикам на первый пакет при оплате в рублях. Следующие пакеты по обычной цене.</p>
+    <p id="promo-note" style="display:none;max-width:640px;margin:0 auto 26px;text-align:center;background:#FDE9EA;color:#8E1017;font-size:16px;line-height:1.5;font-weight:600;padding:13px 20px;border-radius:16px">🎄 Новогодняя скидка 20% новым ученикам на первый пакет<span data-till></span>. Следующие пакеты по обычной цене.</p>
     <div class="pay-grid" id="pay-cards"></div>
 
     <p id="pay-alt-note" style="display:none;text-align:center;font-size:15px;color:#5A5F7D;margin-top:22px;line-height:1.6">Оплата в тенге и долларах проходит по платёжной ссылке — напиши нам в <a href="https://t.me/chilleducation" style="color:#2440D9;text-decoration:none;font-weight:700">Telegram</a>, пришлём её сразу после выбора пакета.</p>
@@ -80,7 +80,7 @@
 
 </div>
 
-<script src="/promo.js?v=2"></script>
+<script src="/promo.js?v=3"></script>
 <script>
 const CURRENCIES = [
   { code: 'RUB', label: '₽ RUB' },
@@ -135,6 +135,7 @@ function renderPay() {
   document.querySelectorAll('#currency-switch button').forEach(b => b.addEventListener('click', () => { curCurrency = b.dataset.cur; renderPay(); }));
 
   const isRub = curCurrency === 'RUB';
+  document.querySelector('#promo-note [data-till]').textContent = PROMO.till;
   document.getElementById('promo-note').style.display = PROMO.active && curProgram === 'regular' ? '' : 'none';
   document.getElementById('pay-alt-note').style.display = 'none';
 
@@ -149,7 +150,8 @@ function renderPay() {
     let btn;
     const sale = o.free || curProgram !== 'regular' ? null : PROMO.pack(parseInt(o.note, 10), curCurrency);
     if (o.free) btn = `<a href="${o.url}" style="${btnStyle}">Записаться</a>`;
-    else if (sale) btn = `<a href="${sale.url}" target="_blank" rel="noopener" style="${btnStyle}">Оплатить со скидкой</a><a href="${o.url}" target="_blank" rel="noopener" style="display:block;text-align:center;font-weight:600;font-size:14px;line-height:1.4;padding:12px 0 0;color:${title};text-decoration:underline">Уже учусь: ${o.price.RUB.replace(/ /g, '\u00a0')}</a>`;
+    else if (sale && curCurrency === 'USD') btn = `<button data-usd="${i}" data-sale="1" style="${btnStyle}">Оплатить со скидкой</button><button data-usd="${i}" style="display:block;width:100%;text-align:center;font-family:Manrope,sans-serif;font-weight:600;font-size:14px;line-height:1.4;padding:12px 0 0;text-decoration:underline;background:none;border:none;cursor:pointer;color:${title}">Уже учусь: ${o.price.USD.replace(/ /g, '\u00a0')}</button>`;
+    else if (sale) btn = `<a href="${sale.url}" target="_blank" rel="noopener" style="${btnStyle}">Оплатить со скидкой</a><a href="${isRub ? o.url : o.urlAlt}" target="_blank" rel="noopener" style="display:block;text-align:center;font-weight:600;font-size:14px;line-height:1.4;padding:12px 0 0;color:${title};text-decoration:underline">Уже учусь: ${o.price[curCurrency].replace(/ /g, '\u00a0')}</a>`;
     else if (isRub) btn = `<a href="${o.url}" target="_blank" rel="noopener" style="${btnStyle}">Оплатить</a>`;
     else if (curCurrency === 'KZT') btn = `<a href="${o.urlAlt}" target="_blank" rel="noopener" style="${btnStyle}">Оплатить</a>`;
     else btn = `<button data-usd="${i}" style="${btnStyle}">Оплатить</button>`;
@@ -162,7 +164,7 @@ function renderPay() {
       ${btn}
     </div>`;
   }).join('');
-  document.querySelectorAll('#pay-cards button[data-usd]').forEach(b => b.addEventListener('click', () => usdModal(OPTIONS.filter(o => o.price[curCurrency])[+b.dataset.usd])));
+  document.querySelectorAll('#pay-cards button[data-usd]').forEach(b => b.addEventListener('click', () => { const o = OPTIONS.filter(x => x.price[curCurrency])[+b.dataset.usd], s = b.dataset.sale && PROMO.pack(parseInt(o.note, 10), 'USD'); usdModal(s ? { ...o, urlAlt: s.url } : o); }));
 }
 
 // дисклеймер для оплаты в долларах: сумма спишется в тенге по курсу
@@ -190,6 +192,6 @@ function usdModal(o) {
 }
 renderPay();
 </script>
-<script src="/pay-who.js"></script>
+<script src="/pay-who.js?v=2"></script>
 </body>
 </html>

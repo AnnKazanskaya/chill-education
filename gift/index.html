@@ -255,7 +255,7 @@
         <fieldset>
           <legend class="lb">Сколько уроков подарить</legend>
           <div class="packs" id="packs"></div>
-          <div class="sale" id="sale" hidden><p>🎄 Новогодняя скидка 20%, если получатель ещё не учился в Chat &amp; Chill. На одного человека один сертификат, дальше пакеты по обычной цене.</p>
+          <div class="sale" id="sale" hidden><p>🎄 Новогодняя скидка 20%<span data-till></span>, если получатель ещё не учился в Chat &amp; Chill. На одного человека один сертификат, дальше пакеты по обычной цене.</p>
           <label class="ok"><input type="checkbox" id="g-old"><span>Получатель уже учится у вас, мне нужен сертификат по обычной цене</span></label></div>
         </fieldset>
         <div class="two">
@@ -310,7 +310,7 @@
   </footer>
 </main>
 
-<script src="../promo.js?v=2"></script>
+<script src="../promo.js?v=3"></script>
 <script src="cert.js?v=4"></script>
 <script>
 // Цены те же, что у пакетов Chill Basic / Plus / Pro на главной и в pay.html
@@ -342,6 +342,7 @@ const sale = i => $('g-old').checked ? null : PROMO.gift(parseInt(PACKS[i].n), c
 function render() {
   drawCert($('cert'), { d: DESIGNS[design].id, n: parseInt(PACKS[pack].n), to: $('g-to').value.trim(), from: $('g-from').value.trim(), msg: $('g-msg').value.trim() });
   document.querySelectorAll('#packs .pr').forEach((el, i) => { const s = sale(i); el.textContent = s || PACKS[i].price[cur]; if (s) { const o = document.createElement('s'); o.textContent = PACKS[i].price[cur]; el.prepend(o); } });
+  $('sale').querySelector('[data-till]').textContent = PROMO.till;
   $('sale').hidden = !PROMO.gift(8, cur);
   document.querySelectorAll('#cur button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === cur));
   $('pay').textContent = 'Оплатить ' + (sale(pack) || PACKS[pack].price[cur]).replace(/ /g, '\u00a0');
