@@ -9,8 +9,7 @@
       4: { price: '8 000 ₽', url: 'https://auth.robokassa.ru/merchant/Invoice/NnNnCxt8jk-vP7BIQIRztQ' },
       8: { price: '14 800 ₽', url: 'https://auth.robokassa.ru/merchant/Invoice/JO9Wz7eSt0mSXLdG8_LhBA' },
       12: { price: '19 200 ₽', url: 'https://auth.robokassa.ru/merchant/Invoice/QmJO6mvGM0uxe7JlAeFVig' } } },
-    // включить, когда на сервере есть цены акции (updates-2026-12-19-promo.sql): RUB: { 4: '8 000 ₽', 8: '14 800 ₽', 12: '19 200 ₽' }
-    gifts: {}
+    gifts: { RUB: { 4: '8 000 ₽', 8: '14 800 ₽', 12: '19 200 ₽' } }
   };
   P.active = P.on && (!P.until || Date.now() < Date.parse(P.until + 'T23:59:59+03:00'));
   P.pack = function (n, cur) { return (P.active && P.packs[cur] && P.packs[cur][n]) || null; };
