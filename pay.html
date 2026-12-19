@@ -61,6 +61,7 @@
       <div id="currency-switch" style="display:inline-flex;gap:4px;background:#fff;padding:5px;border-radius:14px;box-shadow:0 12px 30px -18px rgba(36,64,217,.35)"></div>
     </div>
 
+    <p id="promo-note" style="display:none;max-width:640px;margin:0 auto 26px;text-align:center;background:#FDE9EA;color:#8E1017;font-size:16px;line-height:1.5;font-weight:600;padding:13px 20px;border-radius:16px">🎄 Новогодняя скидка 20% новым ученикам на первый пакет при оплате в рублях. Следующие пакеты по обычной цене.</p>
     <div class="pay-grid" id="pay-cards"></div>
 
     <p id="pay-alt-note" style="display:none;text-align:center;font-size:15px;color:#5A5F7D;margin-top:22px;line-height:1.6">Оплата в тенге и долларах проходит по платёжной ссылке — напиши нам в <a href="https://t.me/chilleducation" style="color:#2440D9;text-decoration:none;font-weight:700">Telegram</a>, пришлём её сразу после выбора пакета.</p>
@@ -79,6 +80,7 @@
 
 </div>
 
+<script src="/promo.js?v=1"></script>
 <script>
 const CURRENCIES = [
   { code: 'RUB', label: '₽ RUB' },
@@ -133,6 +135,7 @@ function renderPay() {
   document.querySelectorAll('#currency-switch button').forEach(b => b.addEventListener('click', () => { curCurrency = b.dataset.cur; renderPay(); }));
 
   const isRub = curCurrency === 'RUB';
+  document.getElementById('promo-note').style.display = PROMO.active && curProgram === 'regular' ? '' : 'none';
   document.getElementById('pay-alt-note').style.display = 'none';
 
   document.getElementById('pay-cards').innerHTML = OPTIONS.filter(o => o.price[curCurrency]).map((o, i) => {
@@ -144,7 +147,9 @@ function renderPay() {
     const shadow = pop ? '0 30px 60px -30px rgba(36,64,217,.6)' : '0 24px 50px -36px rgba(36,64,217,.35)';
     const btnStyle = `display:block;width:100%;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:14px;border-radius:14px;background:${btnBg};color:#fff;margin-top:18px;border:none;cursor:pointer;font-family:'Manrope'`;
     let btn;
+    const sale = o.free || curProgram !== 'regular' ? null : PROMO.pack(parseInt(o.note, 10), curCurrency);
     if (o.free) btn = `<a href="${o.url}" style="${btnStyle}">Записаться</a>`;
+    else if (sale) btn = `<a href="${sale.url}" target="_blank" rel="noopener" style="${btnStyle}">Оплатить со скидкой</a><a href="${o.url}" target="_blank" rel="noopener" style="display:block;text-align:center;font-weight:600;font-size:14px;line-height:1.4;padding:12px 0 0;color:${title};text-decoration:underline">Уже учусь: ${o.price.RUB.replace(/ /g, '\u00a0')}</a>`;
     else if (isRub) btn = `<a href="${o.url}" target="_blank" rel="noopener" style="${btnStyle}">Оплатить</a>`;
     else if (curCurrency === 'KZT') btn = `<a href="${o.urlAlt}" target="_blank" rel="noopener" style="${btnStyle}">Оплатить</a>`;
     else btn = `<button data-usd="${i}" style="${btnStyle}">Оплатить</button>`;
@@ -153,7 +158,7 @@ function renderPay() {
       ${pop ? '<span style="position:absolute;top:22px;right:22px;background:#FF7A1A;color:#fff;font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px">★ Хит</span>' : ''}
       <h3 class="h-nunito" style="font-weight:800;font-size:22px;letter-spacing:-.3px;color:${title}">${o.name}</h3>
       <p style="font-size:14px;color:${note};margin:6px 0 22px">${o.note}</p>
-      <div class="h-nunito" style="font-weight:900;font-size:30px;letter-spacing:-.5px;color:${title};margin-top:auto">${o.price[curCurrency]}</div>
+      <div style="margin-top:auto">${sale ? `<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><s style="font-weight:600;font-size:17px;color:${note}">${o.price[curCurrency]}</s><span style="background:#C4161C;color:#fff;font-weight:800;font-size:13px;padding:3px 9px;border-radius:8px">−20%</span></div><div class="h-nunito" style="font-weight:900;font-size:30px;letter-spacing:-.5px;line-height:1.2;color:${title}">${sale.price}</div>` : `<div class="h-nunito" style="font-weight:900;font-size:30px;letter-spacing:-.5px;color:${title}">${o.price[curCurrency]}</div>`}</div>
       ${btn}
     </div>`;
   }).join('');

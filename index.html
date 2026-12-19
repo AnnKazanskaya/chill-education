@@ -172,7 +172,7 @@
       <img src="gift/santa.webp" alt="" class="gift-cat">
       <div>
         <div class="h-nunito" style="font-weight:900;font-size:clamp(21px,2.8vw,30px);line-height:1.12;letter-spacing:-.5px;color:#fff">Подари английский на Новый год и Рождество</div>
-        <div style="font-size:15px;line-height:1.45;color:rgba(255,255,255,.92);margin-top:6px">Сертификат с праздничным котом и твоим поздравлением</div>
+        <div style="font-size:15px;line-height:1.45;color:rgba(255,255,255,.92);margin-top:6px" id="gift-sub">Сертификат с праздничным котом и твоим поздравлением</div>
       </div>
     </div>
     <span class="gift-go">Собрать сертификат</span>
@@ -237,6 +237,7 @@
       <span style="font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#2440D9">Тарифы</span>
       <h2 class="h-nunito" style="font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.02;letter-spacing:-1px;margin:12px 0 22px">Выбери свой ритм</h2>
       <div id="currency-switch" style="display:inline-flex;gap:4px;background:#fff;padding:5px;border-radius:14px;box-shadow:0 10px 26px -16px rgba(36,64,217,.3)"></div>
+      <p id="promo-note" style="display:none;max-width:620px;margin:20px 0 0;background:#FDE9EA;color:#8E1017;font-size:16px;line-height:1.5;font-weight:600;padding:13px 20px;border-radius:16px">🎄 Новогодняя скидка 20% новым ученикам на первый пакет при оплате в рублях. Следующие пакеты по обычной цене.</p>
     </div>
     <div class="h-scroll" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:20px;align-items:stretch" id="plans"></div>
     <div class="dots" id="plans-dots"></div>
@@ -369,6 +370,7 @@
 
 </div>
 
+<script src="/promo.js?v=1"></script>
 <script>
 // ---------- DATA ----------
 const STEPS = [
@@ -508,6 +510,7 @@ setupCarousel(document.getElementById('teachers-grid'), document.getElementById(
 
 // ---------- RENDER: PRICING + CURRENCY ----------
 let curCurrency = 'RUB';
+if (PROMO.gift(4, 'RUB')) document.getElementById('gift-sub').textContent = 'Сертификаты со скидкой 20%: от 8 000 ₽. С праздничным котом и твоим поздравлением';
 function renderPricing() {
   document.getElementById('currency-switch').innerHTML = CURRENCIES.map(c => {
     const active = c.code === curCurrency;
@@ -517,11 +520,12 @@ function renderPricing() {
   const symbols = { RUB: '₽', KZT: '₸', USD: '$' };
   const perLesson = (p) => {
     if (p.free) return '';
-    const n = parseInt(p.price[curCurrency].replace(/[^\d]/g, ''), 10);
-    const cnt = parseInt(p.lessons, 10);
+    const cnt = parseInt(p.lessons, 10), sale = PROMO.pack(cnt, curCurrency);
+    const n = parseInt((sale ? sale.price : p.price[curCurrency]).replace(/[^\d]/g, ''), 10);
     if (!n || !cnt) return '';
     return Math.round(n / cnt).toLocaleString('ru-RU') + ' ' + symbols[curCurrency] + '/урок';
   };
+  document.getElementById('promo-note').style.display = PROMO.active ? '' : 'none';
   document.getElementById('plans').innerHTML = PLANS.map(p => {
     const pop = p.name === POPULAR;
     const c = pop ? {
@@ -534,10 +538,11 @@ function renderPricing() {
       pill2Bg: '#EEF0FB', pill2: '#5A6080', divider: '#ECEEF5', note: '#8C90AC',
       btnBg: '#EEF0FB', btnColor: '#2440D9', shadow: '0 24px 50px -36px rgba(36,64,217,.35)'
     };
-    const pl = perLesson(p);
+    const pl = perLesson(p), sale = p.free ? null : PROMO.pack(parseInt(p.lessons, 10), curCurrency);
     const btnCss = `display:block;width:100%;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:13px;border-radius:14px;background:${c.btnBg};color:${c.btnColor};border:none;cursor:pointer;font-family:'Manrope'`;
     let btn;
     if (p.free) btn = `<a href="#lead" style="${btnCss}">Записаться</a>`;
+    else if (sale) btn = `<a href="${sale.url}" target="_blank" rel="noopener" style="${btnCss}">Оплатить со скидкой</a><a href="${p.pay}" target="_blank" rel="noopener" style="display:block;text-align:center;font-weight:600;font-size:14px;line-height:1.4;padding:12px 0 0;color:${c.feat};text-decoration:underline">Уже учусь: ${p.price.RUB.replace(/ /g, '\u00a0')}</a>`;
     else if (curCurrency === 'RUB') btn = `<a href="${p.pay}" target="_blank" rel="noopener" style="${btnCss}">Оплатить</a>`;
     else if (curCurrency === 'KZT') btn = `<a href="${p.payAlt}" target="_blank" rel="noopener" style="${btnCss}">Оплатить</a>`;
     else btn = `<button data-usd-plan="${p.name}" style="${btnCss}">Оплатить</button>`;
@@ -553,7 +558,7 @@ function renderPricing() {
       </ul>
       <div style="margin-top:auto">
         <div style="height:1px;background:${c.divider};margin-bottom:16px"></div>
-        <div class="h-nunito" style="font-weight:900;font-size:26px;letter-spacing:-.5px;color:${c.title}">${p.price[curCurrency]}</div>
+        ${sale ? `<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="h-nunito" style="font-weight:900;font-size:26px;letter-spacing:-.5px;color:${c.title}">${sale.price}</span><s style="font-weight:600;font-size:16px;color:${c.note}">${p.price[curCurrency]}</s><span style="background:#C4161C;color:#fff;font-weight:800;font-size:13px;padding:3px 9px;border-radius:8px">−20%</span></div>` : `<div class="h-nunito" style="font-weight:900;font-size:26px;letter-spacing:-.5px;color:${c.title}">${p.price[curCurrency]}</div>`}
         <div style="font-weight:600;font-size:14px;color:${c.note};margin:2px 0 18px">${p.lessons}${pl ? ' · ' + pl : ''}</div>
         ${btn}
       </div>

@@ -99,6 +99,10 @@
   .packs b{display:block;font-size:23px;letter-spacing:-.4px;line-height:1.15}
   .packs small{display:block;font-size:15px;color:var(--soft);margin-top:4px}
   .packs .pr{font-size:23px;letter-spacing:-.4px;white-space:nowrap}
+  .packs .pr s{font:600 15px 'Manrope',sans-serif;color:var(--soft);letter-spacing:0;margin-right:10px}
+  .sale{background:#FDE9EA;border-radius:18px;padding:16px 20px;margin:-14px 0 30px}
+  .sale p{font-size:15px;line-height:1.5;font-weight:600;color:#8E1017;margin-bottom:12px}
+  .sale .ok{margin:0;color:var(--ink);font-size:15px}
   .packs input:checked+.card{border-color:var(--blue)}
   .packs input:checked+.card .pr{color:var(--blue)}
   .packs input:focus-visible+.card,.via input:focus-visible+span{outline:3px solid #FF9A47;outline-offset:3px}
@@ -251,6 +255,8 @@
         <fieldset>
           <legend class="lb">Сколько уроков подарить</legend>
           <div class="packs" id="packs"></div>
+          <div class="sale" id="sale" hidden><p>🎄 Новогодняя скидка 20%, если получатель ещё не учился в Chat &amp; Chill. На одного человека один сертификат, дальше пакеты по обычной цене.</p>
+          <label class="ok"><input type="checkbox" id="g-old"><span>Получатель уже учится у вас, мне нужен сертификат по обычной цене</span></label></div>
         </fieldset>
         <div class="two">
           <div><label class="lb" for="g-to">Кому подарок <i>(необязательно)</i></label><input class="in-t" id="g-to" maxlength="40" autocomplete="off" placeholder="Маше"></div>
@@ -304,6 +310,7 @@
   </footer>
 </main>
 
+<script src="../promo.js?v=1"></script>
 <script src="cert.js?v=4"></script>
 <script>
 // Цены те же, что у пакетов Chill Basic / Plus / Pro на главной и в pay.html
@@ -330,11 +337,14 @@ $('designs').innerHTML = DESIGNS.map((d, i) => `
   <label><input class="hid" type="radio" name="design" value="${i}"${i ? '' : ' checked'}><span><i class="d-${d.id}"><img src="${d.id}.webp" alt=""></i>${d.n}</span></label>`).join('');
 $('g-msg').value = DESIGNS[0].msg;
 
+// цена со скидкой, если она есть для этой валюты и получатель новый
+const sale = i => $('g-old').checked ? null : PROMO.gift(parseInt(PACKS[i].n), cur);
 function render() {
   drawCert($('cert'), { d: DESIGNS[design].id, n: parseInt(PACKS[pack].n), to: $('g-to').value.trim(), from: $('g-from').value.trim(), msg: $('g-msg').value.trim() });
-  document.querySelectorAll('#packs .pr').forEach((el, i) => el.textContent = PACKS[i].price[cur]);
+  document.querySelectorAll('#packs .pr').forEach((el, i) => { const s = sale(i); el.textContent = s || PACKS[i].price[cur]; if (s) { const o = document.createElement('s'); o.textContent = PACKS[i].price[cur]; el.prepend(o); } });
+  $('sale').hidden = !PROMO.gift(8, cur);
   document.querySelectorAll('#cur button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === cur));
-  $('pay').textContent = 'Оплатить ' + PACKS[pack].price[cur].replace(/ /g, '\u00a0');
+  $('pay').textContent = 'Оплатить ' + (sale(pack) || PACKS[pack].price[cur]).replace(/ /g, '\u00a0');
   $('usd').hidden = cur !== 'USD';
   $('usd').textContent = 'Мы казахстанская компания, поэтому на странице оплаты сумма будет в тенге: ' + PACKS[pack].price.KZT.replace(/ /g, '\u00a0') + '.';
 }
@@ -348,6 +358,7 @@ document.querySelectorAll('input[name=design]').forEach(r => r.addEventListener(
   $('cert').classList.remove('swap'); void $('cert').offsetWidth; $('cert').classList.add('swap');
   render(); ev('gift_design', { design: d.id });
 }));
+$('g-old').addEventListener('change', render);
 $('g-msg').addEventListener('input', () => { ownMsg = true; render(); });
 ['g-to', 'g-from'].forEach(id => $(id).addEventListener('input', render));
 
@@ -390,7 +401,7 @@ $('gift').addEventListener('submit', async e => {
   btn.disabled = true; btn.textContent = 'Оформляем…';
   const stop = t => { if (tab) tab.close(); btn.disabled = false; render(); fail(t); };
   let r, o;
-  try { r = await ask('/start', { cur, design: DESIGNS[design].id, n: parseInt(p.n), to, from, msg, name, contact, via }); o = await r.json(); } catch (x) { return stop('Не получилось создать заказ, деньги не списаны. Проверь связь и попробуй ещё раз или напиши нам в <a href="https://t.me/chilleducation">Telegram</a>.'); }
+  try { r = await ask('/start', { cur, design: DESIGNS[design].id, n: parseInt(p.n), to, from, msg, name, contact, via, promo: !!sale(pack) }); o = await r.json(); } catch (x) { return stop('Не получилось создать заказ, деньги не списаны. Проверь связь и попробуй ещё раз или напиши нам в <a href="https://t.me/chilleducation">Telegram</a>.'); }
   if (!r.ok || !PAY_URL.test(o.url || '')) return stop(r.status === 429 || r.status === 400 ? String(o.error || 'Проверь данные').replace(/[<>&]/g, '') + '.' : 'Не получилось создать заказ, деньги не списаны. Попробуй ещё раз или напиши нам в <a href="https://t.me/chilleducation">Telegram</a>.');
   // сумму показываем ту, что назначил сервер; прежние неоплаченные заказы помним: вдруг оплатят старую вкладку
   const prev = keep.get();

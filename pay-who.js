@@ -5,6 +5,10 @@
 (function () {
   var LEAD_URL = 'https://api.chill.education/functions/v1/site-lead';
   var PACKS = {
+    // новогодняя скидка 20%: третье значение включает напоминание об условиях
+    'NnNnCxt8jk-vP7BIQIRztQ': ['Chill Basic, 4 урока, скидка 20%', '8 000 ₽', 1],
+    'JO9Wz7eSt0mSXLdG8_LhBA': ['Chill Plus, 8 уроков, скидка 20%', '14 800 ₽', 1],
+    'QmJO6mvGM0uxe7JlAeFVig': ['Chill Pro, 12 уроков, скидка 20%', '19 200 ₽', 1],
     'IJ5CYQT_80qchN6GTH9gxQ': ['Chill Basic, 4 урока', '10 000 ₽'],
     'c0X_kCPw10GxbX0BI-C_zA': ['Chill Plus, 8 уроков', '18 500 ₽'],
     'u2elBhEeyEKnsw4ucnqlPw': ['Chill Pro, 12 уроков', '24 000 ₽'],
@@ -56,6 +60,7 @@
           '<span style="font-size:14.5px;line-height:1.35;color:#1A1E33;font-weight:600">' + esc(pack[0]) + '</span>' +
           (pack[1] ? '<span style="font-size:15px;line-height:1.35;color:#2440D9;font-weight:800;white-space:nowrap;text-align:right">' + esc(pack[1]).split(' или ').map(function (x) { return x.replace(/ /g, '\u00a0'); }).join('<br>') + '</span>' : '') +
         '</div>' +
+        (pack[2] ? '<p style="font-size:14px;line-height:1.5;color:#8E1017;background:#FDE9EA;border-radius:12px;padding:10px 14px;margin:0 0 14px">Скидка действует для новых учеников и только на первый пакет.</p>' : '') +
         '<input name="name" autocomplete="name" placeholder="Имя и фамилия" value="' + esc(me.name || '') + '" style="' + inp + '">' +
         '<input name="contact" autocomplete="tel" placeholder="Телефон или ник в Telegram" value="' + esc(me.contact || '') + '" style="' + inp + '">' +
         '<p data-err style="display:none;font-size:13.5px;color:#D92D2D;margin:0 0 8px"></p>' +
@@ -83,6 +88,7 @@
       var u = utm();
       var text = '💳 Переходит к оплате с сайта\n👤 Имя: ' + name + '\n📞 Контакт: ' + contact +
         '\n📦 ' + pack[0] + (pack[1] ? ' · ' + pack[1] : '') + ' (' + service + ')' +
+        (pack[2] ? '\n🎄 Новогодняя скидка: проверьте, что ученик новый и это его первый пакет.' : '') +
         '\nЕсли следом придёт оплата на эту сумму, она от этого человека.' + (u ? '\n' + u : '');
       try {
         fetch(LEAD_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
