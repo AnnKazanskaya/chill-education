@@ -25,11 +25,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Manrope',sans-serif;color:#1A1E33;background:#EEF0FB;-webkit-font-smoothing:antialiased;min-height:100vh}
+  body{font-family:'Nunito',sans-serif;color:#1A1E33;background:#EEF0FB;-webkit-font-smoothing:antialiased;min-height:100vh}
   img{display:block}
   a{color:inherit}
   ::selection{background:#FF7A1A;color:#fff}
@@ -51,7 +51,7 @@
 
   <section style="padding:24px 0 40px">
     <div style="text-align:center;max-width:680px;margin:0 auto 36px">
-      <span style="font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#2440D9">Индивидуальная программа</span>
+      <span style="font-weight:900;font-size:19px;line-height:1.3;color:#2440D9">Индивидуальная программа</span>
       <h1 class="h-nunito" style="font-weight:900;font-size:clamp(30px,4.4vw,48px);line-height:1.02;letter-spacing:-1px;margin:12px 0 14px">Английский под твою задачу</h1>
       <p style="font-size:17px;line-height:1.55;color:#5A5F7D">Нужен английский для конкретной ситуации: встретить гостя из другой страны, рассказать о своей работе, хобби или городе? Учитель соберёт программу и материалы специально под тебя.</p>
     </div>
@@ -119,7 +119,7 @@ let curCurrency = 'RUB';
 function renderPay() {
   document.getElementById('currency-switch').innerHTML = CURRENCIES.map(c => {
     const active = c.code === curCurrency;
-    return `<button data-cur="${c.code}" style="border:none;cursor:pointer;font-family:'Manrope';font-weight:700;font-size:14px;padding:9px 18px;border-radius:10px;background:${active ? '#2440D9' : 'transparent'};color:${active ? '#fff' : '#5A5F7D'}">${c.label}</button>`;
+    return `<button data-cur="${c.code}" style="border:none;cursor:pointer;font-family:'Nunito';font-weight:700;font-size:14px;padding:9px 18px;border-radius:10px;background:${active ? '#2440D9' : 'transparent'};color:${active ? '#fff' : '#5A5F7D'}">${c.label}</button>`;
   }).join('');
   document.querySelectorAll('#currency-switch button').forEach(b => b.addEventListener('click', () => { curCurrency = b.dataset.cur; renderPay(); }));
 
@@ -176,6 +176,6 @@ function usdPayModal(o) {
 }
 renderPay();
 </script>
-<script src="/pay-who.js?v=2"></script>
+<script src="/pay-who.js?v=3"></script>
 </body>
 </html>

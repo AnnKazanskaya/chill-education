@@ -24,11 +24,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Manrope',sans-serif;color:#1A1E33;background:#EEF0FB;-webkit-font-smoothing:antialiased;min-height:100vh}
+  body{font-family:'Nunito',sans-serif;color:#1A1E33;background:#EEF0FB;-webkit-font-smoothing:antialiased;min-height:100vh}
   img{display:block}
   a{color:inherit}
   ::selection{background:#FF7A1A;color:#fff}
@@ -50,7 +50,7 @@
 
   <section style="padding:24px 0 40px">
     <div style="text-align:center;max-width:640px;margin:0 auto 40px">
-      <span style="font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#2440D9">Оплата</span>
+      <span style="font-weight:900;font-size:19px;line-height:1.3;color:#2440D9">Оплата</span>
       <h1 class="h-nunito" style="font-weight:900;font-size:clamp(30px,4.4vw,48px);line-height:1.02;letter-spacing:-1px;margin:12px 0 14px">Оплата занятий</h1>
       <p style="font-size:17px;line-height:1.5;color:#5A5F7D">Выбери свой пакет и перейди к безопасной оплате. После оплаты напиши нам в <a href="https://t.me/chilleducation" style="color:#2440D9;text-decoration:none;font-weight:600">Telegram</a> — сразу откроем уроки и согласуем расписание.</p>
     </div>
@@ -120,7 +120,7 @@ let curCurrency = 'RUB';
 function renderPay() {
   document.getElementById('program-switch').innerHTML = PROGRAMS.map(p => {
     const active = p.code === curProgram;
-    return `<button role="tab" aria-selected="${active}" data-prog="${p.code}" style="border:none;cursor:pointer;font-family:'Manrope';font-weight:700;font-size:15px;padding:11px 20px;border-radius:12px;white-space:nowrap;background:${active ? '#FF7A1A' : 'transparent'};color:${active ? '#fff' : '#5A5F7D'}">${p.label}</button>`;
+    return `<button role="tab" aria-selected="${active}" data-prog="${p.code}" style="border:none;cursor:pointer;font-family:'Nunito';font-weight:700;font-size:15px;padding:11px 20px;border-radius:12px;white-space:nowrap;background:${active ? '#FF7A1A' : 'transparent'};color:${active ? '#fff' : '#5A5F7D'}">${p.label}</button>`;
   }).join('');
   document.querySelectorAll('#program-switch button').forEach(b => b.addEventListener('click', () => {
     curProgram = b.dataset.prog;
@@ -133,7 +133,7 @@ function renderPay() {
 
   document.getElementById('currency-switch').innerHTML = CURRENCIES.map(c => {
     const active = c.code === curCurrency;
-    return `<button data-cur="${c.code}" style="border:none;cursor:pointer;font-family:'Manrope';font-weight:700;font-size:14px;padding:9px 18px;border-radius:10px;background:${active ? '#2440D9' : 'transparent'};color:${active ? '#fff' : '#5A5F7D'}">${c.label}</button>`;
+    return `<button data-cur="${c.code}" style="border:none;cursor:pointer;font-family:'Nunito';font-weight:700;font-size:14px;padding:9px 18px;border-radius:10px;background:${active ? '#2440D9' : 'transparent'};color:${active ? '#fff' : '#5A5F7D'}">${c.label}</button>`;
   }).join('');
   document.querySelectorAll('#currency-switch button').forEach(b => b.addEventListener('click', () => { curCurrency = b.dataset.cur; renderPay(); }));
 
@@ -149,11 +149,11 @@ function renderPay() {
     const note = pop ? 'rgba(255,255,255,.75)' : '#8C90AC';
     const btnBg = pop ? '#FF7A1A' : '#2440D9';
     const shadow = pop ? '0 30px 60px -30px rgba(36,64,217,.6)' : '0 24px 50px -36px rgba(36,64,217,.35)';
-    const btnStyle = `display:block;width:100%;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:14px;border-radius:14px;background:${btnBg};color:#fff;margin-top:18px;border:none;cursor:pointer;font-family:'Manrope'`;
+    const btnStyle = `display:block;width:100%;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:14px;border-radius:14px;background:${btnBg};color:#fff;margin-top:18px;border:none;cursor:pointer;font-family:'Nunito'`;
     let btn;
     const sale = o.free || curProgram !== 'regular' ? null : PROMO.pack(parseInt(o.note, 10), curCurrency);
     if (o.free) btn = `<a href="${o.url}" style="${btnStyle}">Записаться</a>`;
-    else if (sale && curCurrency === 'USD') btn = `<button data-usd="${i}" data-sale="1" style="${btnStyle}">Оплатить со скидкой</button><button data-usd="${i}" style="display:block;width:100%;text-align:center;font-family:Manrope,sans-serif;font-weight:600;font-size:14px;line-height:1.4;padding:12px 0 0;text-decoration:underline;background:none;border:none;cursor:pointer;color:${title}">Уже учусь: ${o.price.USD.replace(/ /g, '\u00a0')}</button>`;
+    else if (sale && curCurrency === 'USD') btn = `<button data-usd="${i}" data-sale="1" style="${btnStyle}">Оплатить со скидкой</button><button data-usd="${i}" style="display:block;width:100%;text-align:center;font-family:Nunito,sans-serif;font-weight:600;font-size:14px;line-height:1.4;padding:12px 0 0;text-decoration:underline;background:none;border:none;cursor:pointer;color:${title}">Уже учусь: ${o.price.USD.replace(/ /g, '\u00a0')}</button>`;
     else if (sale) btn = `<a href="${sale.url}" target="_blank" rel="noopener" style="${btnStyle}">Оплатить со скидкой</a><a href="${isRub ? o.url : o.urlAlt}" target="_blank" rel="noopener" style="display:block;text-align:center;font-weight:600;font-size:14px;line-height:1.4;padding:12px 0 0;color:${title};text-decoration:underline">Уже учусь: ${o.price[curCurrency].replace(/ /g, '\u00a0')}</a>`;
     else if (isRub) btn = `<a href="${o.url}" target="_blank" rel="noopener" style="${btnStyle}">Оплатить</a>`;
     else if (curCurrency === 'KZT') btn = `<a href="${o.urlAlt}" target="_blank" rel="noopener" style="${btnStyle}">Оплатить</a>`;
@@ -195,6 +195,6 @@ function usdModal(o) {
 }
 renderPay();
 </script>
-<script src="/pay-who.js?v=2"></script>
+<script src="/pay-who.js?v=3"></script>
 </body>
 </html>

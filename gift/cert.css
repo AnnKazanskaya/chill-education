@@ -1,6 +1,6 @@
 /* Подарочный билет: слева сцена с котом, справа корешок с QR-кодом и номером. Все размеры от ширины карточки (cqw).
    Сцену (фон, гирлянда, снег, край корешка) рисует cert.js одной и той же картинкой для страницы, PNG и PDF. */
-.cert{position:relative;container-type:inline-size;width:100%;aspect-ratio:1.6;overflow:hidden;border-radius:26px;font-family:'Manrope',sans-serif;color:var(--ct);background:#fff}
+.cert{position:relative;container-type:inline-size;width:100%;aspect-ratio:1.6;overflow:hidden;border-radius:26px;font-family:'Nunito',sans-serif;color:var(--ct);background:#fff}
 .cert img{position:absolute;display:block}
 .cert .sb,.cert .sf{left:0;top:0;width:100%;height:100%}
 .cert .art{left:var(--ax);width:var(--aw);bottom:var(--ay);height:auto}

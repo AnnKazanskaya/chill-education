@@ -24,7 +24,7 @@
 <meta name="description" content="Бесплатный тест на уровень английского (A1–C1) от школы Chat & Chill. Результат сразу и бесплатный пробный урок.">
 <style>
   html,body{margin:0;padding:0;background:#EEF0FB}
-  #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:-apple-system,BlinkMacSystemFont,'Manrope',sans-serif;background:#EEF0FB;z-index:9999}
+  #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:-apple-system,BlinkMacSystemFont,'Nunito',sans-serif;background:#EEF0FB;z-index:9999}
   #boot img{height:60px;width:auto}
   #boot .b-dots{display:flex;gap:9px}
   #boot .b-dots span{width:12px;height:12px;border-radius:50%;background:#2440D9;animation:bb 1.1s ease-in-out infinite}
@@ -141,14 +141,14 @@ async function sendTestResults({ name, contact, level, answers, speaking }){
    ============================================================ */
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
 
 .elc-root{
   --surface:#FFFFFF;--ink:#1A1E33;--ink-soft:#5A5F7D;--line:#E2E5F4;
   --primary:#2440D9;--primary-deep:#1B2E8A;--primary-tint:#E7ECFF;
   --accent:#FF7A1A;--accent-soft:#FFEEDD;--mint:#1FA85A;--wrong:#E5484D;
   --font-display:'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
-  --font-body:'Manrope', ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:'Nunito', ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-family:var(--font-body);color:var(--ink);min-height:100vh;box-sizing:border-box;
   padding:28px 16px 56px;display:flex;flex-direction:column;align-items:center;
   background:radial-gradient(1100px 620px at 15% -14%, #FFFFFF 0%, rgba(255,255,255,0) 55%),
@@ -161,7 +161,7 @@ const CSS = `
 .elc-brand{display:flex;align-items:center;gap:12px;margin:2px 4px 18px}
 .elc-logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(36,64,217,.32)}
 .elc-logo-img{height:52px;width:auto;display:block}
-.elc-word{font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:-.01em;line-height:1;color:var(--ink)}
+.elc-word{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-.01em;line-height:1;color:var(--ink)}
 .elc-word span{color:var(--ink-soft);font-weight:500}
 .elc-bs{font-size:12.5px;color:var(--ink-soft);margin-top:3px}
 
@@ -175,7 +175,7 @@ const CSS = `
 .elc-bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:999px;transition:width .5s cubic-bezier(.4,0,.2,1)}
 
 .elc-q{animation:elc-fade-up .45s cubic-bezier(.2,.7,.2,1) both}
-.elc-stem{font-family:var(--font-display);font-weight:500;font-size:23px;line-height:1.34;letter-spacing:-.005em;margin:2px 0 20px}
+.elc-stem{font-family:var(--font-display);font-weight:700;font-size:23px;line-height:1.34;letter-spacing:-.005em;margin:2px 0 20px}
 .elc-opts{display:flex;flex-direction:column;gap:11px}
 .elc-opt{text-align:left;font-family:var(--font-body);font-weight:500;font-size:16px;color:var(--ink);background:#FCFBFF;border:1.5px solid var(--line);border-radius:16px;padding:15px 17px;cursor:pointer;display:flex;align-items:center;gap:13px;transition:border-color .18s,background .18s,transform .06s;animation:elc-fade-up .4s both}
 .elc-opt:hover{border-color:#D9CEF6;background:#F8F4FF}
@@ -187,7 +187,7 @@ const CSS = `
 .elc-opt.sel .elc-dotin{opacity:1;transform:scale(1)}
 
 .elc-foot{display:flex;justify-content:flex-end;margin-top:26px}
-.elc-btn{font-family:var(--font-display);font-weight:500;font-size:16px;color:#fff;background:var(--primary);border:none;border-radius:14px;padding:13px 28px;cursor:pointer;transition:background .18s,transform .06s;box-shadow:0 12px 24px -10px rgba(36,64,217,.75)}
+.elc-btn{font-family:var(--font-display);font-weight:700;font-size:16px;color:#fff;background:var(--primary);border:none;border-radius:14px;padding:13px 28px;cursor:pointer;transition:background .18s,transform .06s;box-shadow:0 12px 24px -10px rgba(36,64,217,.75)}
 .elc-btn:hover{background:var(--primary-deep)}
 .elc-btn:active{transform:translateY(1px)}
 .elc-btn:disabled{background:#D6CFEA;box-shadow:none;cursor:not-allowed}
@@ -218,7 +218,7 @@ const CSS = `
 /* speaking */
 .elc-sp-prompt{background:linear-gradient(180deg,#FFF7FB,#FEEFF5);border:1px solid var(--accent-soft);border-left:4px solid var(--accent);border-radius:16px;padding:18px 20px;margin:0 0 20px}
 .elc-sp-l{font-size:13.5px;font-weight:700;color:var(--accent);margin-bottom:9px}
-.elc-sp-t{font-family:var(--font-display);font-weight:500;font-size:19px;line-height:1.4;color:#3A3455}
+.elc-sp-t{font-family:var(--font-display);font-weight:700;font-size:19px;line-height:1.4;color:#3A3455}
 .elc-sp-hint{font-size:13px;color:var(--ink-soft);margin-top:8px}
 .elc-rec{display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 0 4px}
 .elc-recbtn{width:74px;height:74px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#FF9A4D,var(--accent));box-shadow:0 14px 28px -8px rgba(255,122,26,.55);transition:transform .12s}
@@ -233,7 +233,7 @@ const CSS = `
 
 .elc-eyebrow{font-size:14px;font-weight:600;color:var(--ink-soft)}
 .elc-eyebrow b{color:var(--primary);font-weight:700}
-.elc-h1{font-family:var(--font-display);font-weight:600;font-size:33px;line-height:1.12;letter-spacing:-.015em;margin:10px 0 14px}
+.elc-h1{font-family:var(--font-display);font-weight:700;font-size:33px;line-height:1.12;letter-spacing:-.015em;margin:10px 0 14px}
 .elc-p{font-size:15.5px;line-height:1.62;color:var(--ink-soft);margin:0 0 20px;max-width:54ch}
 .elc-facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
 @media (min-width:761px){.elc-hero .elc-facts{display:grid;grid-template-columns:repeat(2,auto);justify-content:start}.elc-hero .elc-fact{white-space:nowrap;font-size:13px;padding:8px 13px}}
@@ -269,7 +269,7 @@ const CSS = `
 .elc-idots span{width:12px;height:12px;border-radius:50%;background:var(--primary);animation:elc-bounce 1.1s ease-in-out infinite}
 .elc-idots span:nth-child(2){animation-delay:.15s;background:var(--accent)}
 .elc-idots span:nth-child(3){animation-delay:.3s}
-.elc-it{font-family:var(--font-display);font-weight:500;font-size:20px}
+.elc-it{font-family:var(--font-display);font-weight:700;font-size:20px}
 .elc-is{font-size:13.5px;color:var(--ink-soft);margin-top:6px}
 
 .elc-res{animation:elc-fade-up .5s both}
@@ -295,7 +295,7 @@ const CSS = `
 .elc-chip{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px}
 
 .elc-cta{background:linear-gradient(150deg,#16236B,#2440D9);border-radius:20px;padding:24px;color:#fff;margin:0 0 18px}
-.elc-cta-h{font-family:var(--font-display);font-weight:600;font-size:19px}
+.elc-cta-h{font-family:var(--font-display);font-weight:700;font-size:19px}
 .elc-cta-p{font-size:13.5px;line-height:1.55;color:#D8CFEE;margin:6px 0 16px}
 .elc-cta-btn{background:var(--accent);color:#fff;font-weight:700;border:none;border-radius:14px;padding:13px 24px;font-family:var(--font-display);font-size:15px;cursor:pointer;transition:transform .06s,filter .15s}
 .elc-leadform{display:flex;flex-direction:column;gap:10px;max-width:420px}
@@ -312,7 +312,7 @@ select.elc-cta-inp{min-width:0;max-width:100%;text-overflow:ellipsis;cursor:poin
 
 /* report */
 .elc-rep-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.elc-rep-title{font-family:var(--font-display);font-weight:600;font-size:24px;letter-spacing:-.01em}
+.elc-rep-title{font-family:var(--font-display);font-weight:700;font-size:24px;letter-spacing:-.01em}
 .elc-rep-sub{font-size:13px;color:var(--ink-soft);margin-top:4px}
 .elc-rep-lvl{text-align:right}
 .elc-rep-lvl b{font-family:var(--font-display);font-size:30px;color:var(--primary);display:block;line-height:1}

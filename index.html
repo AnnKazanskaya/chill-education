@@ -30,13 +30,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   [id]{scroll-margin-top:88px}
-  body{font-family:'Manrope',sans-serif;color:#1A1E33;background:#EEF0FB;-webkit-font-smoothing:antialiased}
+  body{font-family:'Nunito',sans-serif;color:#1A1E33;background:#EEF0FB;-webkit-font-smoothing:antialiased}
   img{display:block}
   a{color:inherit}
   ::selection{background:#FF7A1A;color:#fff}
@@ -66,6 +66,7 @@
     .hero-mascot{width:127px!important;max-width:127px!important}
     .hero-deco,.hero-hello,.hero-glow{display:none!important}
     .hero-text{position:relative;z-index:1}
+    .hero-text h1{padding-right:96px} /* заголовок не заходит под кота */
 
     /* (1) tighter spacing between blocks */
     .sec{padding-top:30px!important;padding-bottom:30px!important}
@@ -109,6 +110,8 @@
     [data-nav]{gap:12px!important}
     [data-nav] a[href="gift/"]{display:none}
   }
+  @media(max-width:380px){.hero-text h1{font-size:34px!important}}
+  @media(max-width:340px){.hero-text h1{font-size:29px!important}}
   @media(max-width:520px){.leadform{flex-wrap:wrap}.leadform button{width:100%}}
 </style>
 </head>
@@ -134,17 +137,17 @@
   <!-- ============ HERO ============ -->
   <section id="top" style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:36px;align-items:center;padding:54px 0 30px">
     <div class="hero-text" style="position:relative;z-index:2">
-      <span style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#2440D9;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(36,64,217,.12)">✦ Английский без стресса</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#2440D9;font-weight:800;font-size:16px;line-height:1.3;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(36,64,217,.12)">Английский без стресса</span>
       <h1 class="h-nunito" style="font-weight:900;font-size:clamp(40px,5.4vw,72px);line-height:.98;letter-spacing:-1.5px;margin:18px 0 0">Говори <span style="color:#2440D9">на английском</span><br>без напряга</h1>
       <p style="max-width:440px;margin:20px 0 28px;font-size:18px;line-height:1.55;color:#5A5F7D">Определим уровень, разберём слабые места и покажем, как учиться без выгорания. Первый урок — <span style="color:#FF7A1A;font-weight:700">бесплатно</span>.</p>
 
       <!-- lead form -->
       <form class="leadform" data-leadform data-source="Главная — шапка" style="display:flex;flex-wrap:wrap;gap:10px;background:#fff;padding:8px;border-radius:18px;box-shadow:0 14px 34px -18px rgba(36,64,217,.35);max-width:480px">
-        <input name="name" type="text" autocomplete="name" placeholder="Имя" required style="flex:1;min-width:0;border:none;outline:none;font-family:'Manrope';font-size:15px;font-weight:500;padding:13px 16px;border-radius:12px;background:#F4F5FC;color:#1A1E33">
-        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" required style="flex:1.2;min-width:0;border:none;outline:none;font-family:'Manrope';font-size:15px;font-weight:500;padding:13px 16px;border-radius:12px;background:#F4F5FC;color:#1A1E33">
-        <select name="messenger" required onchange="this.style.color='#1A1E33'" style="flex:1 0 100%;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis;border:none;outline:none;font-family:'Manrope';font-size:15px;font-weight:500;padding:13px 16px;border-radius:12px;background:#F4F5FC;color:#8C90AC;appearance:none;-webkit-appearance:none;cursor:pointer"><option value="" disabled selected>В какой соцсети тебя можно найти по этому номеру?</option><option>Telegram</option><option>WhatsApp</option><option>Telegram и WhatsApp</option><option value="Ни в какой">Ни в какой</option></select>
-        <button type="submit" style="flex-shrink:0;border:none;cursor:pointer;background:#FF7A1A;color:#fff;font-family:'Manrope';font-weight:700;font-size:15px;padding:13px 22px;border-radius:12px;box-shadow:0 8px 18px rgba(255,122,26,.32)">Отправить</button>
-        <label style="flex:1 0 100%;display:flex;align-items:flex-start;gap:8px;padding:2px 6px 4px;font-family:'Manrope',sans-serif;font-size:12px;line-height:1.4;color:#8C90AC;cursor:pointer">
+        <input name="name" type="text" autocomplete="name" placeholder="Имя" required style="flex:1;min-width:0;border:none;outline:none;font-family:'Nunito';font-size:15px;font-weight:500;padding:13px 16px;border-radius:12px;background:#F4F5FC;color:#1A1E33">
+        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" required style="flex:1.2;min-width:0;border:none;outline:none;font-family:'Nunito';font-size:15px;font-weight:500;padding:13px 16px;border-radius:12px;background:#F4F5FC;color:#1A1E33">
+        <select name="messenger" required onchange="this.style.color='#1A1E33'" style="flex:1 0 100%;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis;border:none;outline:none;font-family:'Nunito';font-size:15px;font-weight:500;padding:13px 16px;border-radius:12px;background:#F4F5FC;color:#8C90AC;appearance:none;-webkit-appearance:none;cursor:pointer"><option value="" disabled selected>В какой соцсети тебя можно найти по этому номеру?</option><option>Telegram</option><option>WhatsApp</option><option>Telegram и WhatsApp</option><option value="Ни в какой">Ни в какой</option></select>
+        <button type="submit" style="flex-shrink:0;border:none;cursor:pointer;background:#FF7A1A;color:#fff;font-family:'Nunito';font-weight:700;font-size:15px;padding:13px 22px;border-radius:12px;box-shadow:0 8px 18px rgba(255,122,26,.32)">Отправить</button>
+        <label style="flex:1 0 100%;display:flex;align-items:flex-start;gap:8px;padding:2px 6px 4px;font-family:'Nunito',sans-serif;font-size:12px;line-height:1.4;color:#8C90AC;cursor:pointer">
           <input type="checkbox" name="consent" required style="margin-top:1px;flex-shrink:0;width:15px;height:15px;accent-color:#2440D9;cursor:pointer">
           <span>Я соглашаюсь с <a href="policy.html" target="_blank" rel="noopener" style="color:#2440D9;text-decoration:underline">политикой конфиденциальности</a> и даю <a href="consent.html" target="_blank" rel="noopener" style="color:#2440D9;text-decoration:underline">согласие на обработку персональных данных</a></span>
         </label>
@@ -207,7 +210,7 @@
   <!-- ============ FORMAT / STEPS ============ -->
   <section class="sec" style="padding:64px 0">
     <div class="shead" style="text-align:center;max-width:620px;margin:0 auto 40px">
-      <span style="font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#2440D9">Формат обучения</span>
+      <span style="font-weight:900;font-size:19px;line-height:1.3;color:#2440D9">Формат обучения</span>
       <h2 class="h-nunito" style="font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.02;letter-spacing:-1px;margin-top:12px">Как проходят уроки,<br>которые дают результат</h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:20px" id="steps"></div>
@@ -227,7 +230,7 @@
   <section id="teachers" class="sec" style="padding:64px 0">
     <div class="shead" style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px">
       <div style="max-width:560px">
-        <span style="font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#2440D9">Преподаватели</span>
+        <span style="font-weight:900;font-size:19px;line-height:1.3;color:#2440D9">Преподаватели</span>
         <h2 class="h-nunito" style="font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.02;letter-spacing:-1px;margin-top:12px">Учитесь у людей,<br>которым интересно</h2>
         <p style="font-size:17px;line-height:1.5;color:#5A5F7D;margin-top:14px">Наши преподаватели выбирают Chat &amp; Chill надолго — здесь комфортно работать, и это чувствуется на уроке.</p>
       </div>
@@ -239,7 +242,7 @@
   <!-- ============ PRICING ============ -->
   <section id="pricing" class="sec" style="padding:64px 0">
     <div class="shead" style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:40px">
-      <span style="font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#2440D9">Тарифы</span>
+      <span style="font-weight:900;font-size:19px;line-height:1.3;color:#2440D9">Тарифы</span>
       <h2 class="h-nunito" style="font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.02;letter-spacing:-1px;margin:12px 0 22px">Выбери свой ритм</h2>
       <div id="currency-switch" style="display:inline-flex;gap:4px;background:#fff;padding:5px;border-radius:14px;box-shadow:0 10px 26px -16px rgba(36,64,217,.3)"></div>
       <p id="promo-note" style="display:none;max-width:620px;margin:20px 0 0;background:#FDE9EA;color:#8E1017;font-size:16px;line-height:1.5;font-weight:600;padding:13px 20px;border-radius:16px">🎄 Новогодняя скидка 20% новым ученикам на первый пакет<span data-till></span>. Следующие пакеты по обычной цене.</p>
@@ -250,7 +253,7 @@
     <!-- Индивидуальная программа -->
     <a href="custom/" id="custom-banner" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;background:linear-gradient(135deg,#16236B,#2D4BE6);border-radius:24px;padding:22px clamp(20px,3vw,32px);text-decoration:none;box-shadow:0 24px 50px -30px rgba(36,64,217,.55)">
       <div>
-        <div style="font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#FF9A47;margin-bottom:6px">Индивидуальная программа</div>
+        <div style="font-weight:900;font-size:19px;line-height:1.3;color:#FF9A47;margin-bottom:6px">Индивидуальная программа</div>
         <div class="h-nunito" style="font-weight:900;font-size:clamp(19px,2.6vw,24px);letter-spacing:-.4px;color:#fff">Английский под твою задачу</div>
         <div style="font-size:14px;color:rgba(255,255,255,.75);margin-top:4px">Учитель соберёт программу и материалы специально под тебя</div>
       </div>
@@ -261,7 +264,7 @@
   <!-- ============ REVIEWS ============ -->
   <section id="reviews" class="sec" style="padding:64px 0">
     <div class="shead" style="text-align:center;max-width:620px;margin:0 auto 44px">
-      <span style="font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#2440D9">Отзывы</span>
+      <span style="font-weight:900;font-size:19px;line-height:1.3;color:#2440D9">Отзывы</span>
       <h2 class="h-nunito" style="font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.02;letter-spacing:-1px;margin-top:12px">Истории наших учеников</h2>
     </div>
     <div class="reviews-row" style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;justify-content:center">
@@ -322,15 +325,15 @@
       <img src="img/deco-8.png" alt="" class="floaty" style="position:absolute;top:120px;right:40%;width:36px;animation-duration:4.4s;animation-delay:.5s;z-index:2">
       <img src="img/deco-0.png" alt="" class="floaty" style="position:absolute;bottom:40px;right:6%;width:38px;animation-duration:5s;animation-delay:.8s;z-index:2">
       <div style="position:relative;z-index:3;max-width:540px">
-        <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px;border-radius:999px">Демо-урок · бесплатно</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:16px;line-height:1.3;padding:8px 14px;border-radius:999px">Демо-урок · бесплатно</span>
         <h2 class="h-nunito" style="font-weight:900;font-size:clamp(32px,4.6vw,54px);line-height:1;letter-spacing:-1px;color:#fff;margin:18px 0 14px">Почувствуй, как<br>проходят уроки</h2>
         <p style="font-size:18px;line-height:1.5;color:rgba(255,255,255,.82);margin-bottom:28px">Определим уровень и покажем формат без стресса. Никакой оплаты — просто знакомство.</p>
         <form class="leadform" data-leadform data-source="Главная — демо-урок" style="display:flex;flex-wrap:wrap;gap:10px;background:#fff;padding:8px;border-radius:18px;box-shadow:0 14px 34px -18px rgba(36,64,217,.35);max-width:480px">
-          <input name="name" type="text" autocomplete="name" placeholder="Имя" required style="flex:1;min-width:0;border:none;outline:none;font-family:'Manrope';font-size:15px;font-weight:500;padding:13px 16px;border-radius:12px;background:#F4F5FC;color:#1A1E33">
-          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" required style="flex:1.2;min-width:0;border:none;outline:none;font-family:'Manrope';font-size:15px;font-weight:500;padding:13px 16px;border-radius:12px;background:#F4F5FC;color:#1A1E33">
-        <select name="messenger" required onchange="this.style.color='#1A1E33'" style="flex:1 0 100%;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis;border:none;outline:none;font-family:'Manrope';font-size:15px;font-weight:500;padding:13px 16px;border-radius:12px;background:#F4F5FC;color:#8C90AC;appearance:none;-webkit-appearance:none;cursor:pointer"><option value="" disabled selected>В какой соцсети тебя можно найти по этому номеру?</option><option>Telegram</option><option>WhatsApp</option><option>Telegram и WhatsApp</option><option value="Ни в какой">Ни в какой</option></select>
-          <button type="submit" style="flex-shrink:0;border:none;cursor:pointer;background:#FF7A1A;color:#fff;font-family:'Manrope';font-weight:700;font-size:15px;padding:13px 22px;border-radius:12px;box-shadow:0 8px 18px rgba(255,122,26,.32)">Отправить</button>
-          <label style="flex:1 0 100%;display:flex;align-items:flex-start;gap:8px;padding:2px 6px 4px;font-family:'Manrope',sans-serif;font-size:12px;line-height:1.4;color:#8C90AC;cursor:pointer">
+          <input name="name" type="text" autocomplete="name" placeholder="Имя" required style="flex:1;min-width:0;border:none;outline:none;font-family:'Nunito';font-size:15px;font-weight:500;padding:13px 16px;border-radius:12px;background:#F4F5FC;color:#1A1E33">
+          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" required style="flex:1.2;min-width:0;border:none;outline:none;font-family:'Nunito';font-size:15px;font-weight:500;padding:13px 16px;border-radius:12px;background:#F4F5FC;color:#1A1E33">
+        <select name="messenger" required onchange="this.style.color='#1A1E33'" style="flex:1 0 100%;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis;border:none;outline:none;font-family:'Nunito';font-size:15px;font-weight:500;padding:13px 16px;border-radius:12px;background:#F4F5FC;color:#8C90AC;appearance:none;-webkit-appearance:none;cursor:pointer"><option value="" disabled selected>В какой соцсети тебя можно найти по этому номеру?</option><option>Telegram</option><option>WhatsApp</option><option>Telegram и WhatsApp</option><option value="Ни в какой">Ни в какой</option></select>
+          <button type="submit" style="flex-shrink:0;border:none;cursor:pointer;background:#FF7A1A;color:#fff;font-family:'Nunito';font-weight:700;font-size:15px;padding:13px 22px;border-radius:12px;box-shadow:0 8px 18px rgba(255,122,26,.32)">Отправить</button>
+          <label style="flex:1 0 100%;display:flex;align-items:flex-start;gap:8px;padding:2px 6px 4px;font-family:'Nunito',sans-serif;font-size:12px;line-height:1.4;color:#8C90AC;cursor:pointer">
             <input type="checkbox" name="consent" required style="margin-top:1px;flex-shrink:0;width:15px;height:15px;accent-color:#2440D9;cursor:pointer">
             <span>Я соглашаюсь с <a href="policy.html" target="_blank" rel="noopener" style="color:#2440D9;text-decoration:underline">политикой конфиденциальности</a> и даю <a href="consent.html" target="_blank" rel="noopener" style="color:#2440D9;text-decoration:underline">согласие на обработку персональных данных</a></span>
           </label>
@@ -519,7 +522,7 @@ if (PROMO.gift(4, 'RUB')) document.getElementById('gift-sub').textContent = 'С�
 function renderPricing() {
   document.getElementById('currency-switch').innerHTML = CURRENCIES.map(c => {
     const active = c.code === curCurrency;
-    return `<button data-cur="${c.code}" style="border:none;cursor:pointer;font-family:'Manrope';font-weight:700;font-size:14px;padding:9px 18px;border-radius:10px;transition:all .15s;background:${active ? '#2440D9' : 'transparent'};color:${active ? '#fff' : '#5A5F7D'}">${c.label}</button>`;
+    return `<button data-cur="${c.code}" style="border:none;cursor:pointer;font-family:'Nunito';font-weight:700;font-size:14px;padding:9px 18px;border-radius:10px;transition:all .15s;background:${active ? '#2440D9' : 'transparent'};color:${active ? '#fff' : '#5A5F7D'}">${c.label}</button>`;
   }).join('');
 
   const symbols = { RUB: '₽', KZT: '₸', USD: '$' };
@@ -545,10 +548,10 @@ function renderPricing() {
       btnBg: '#EEF0FB', btnColor: '#2440D9', shadow: '0 24px 50px -36px rgba(36,64,217,.35)'
     };
     const pl = perLesson(p), sale = p.free ? null : PROMO.pack(parseInt(p.lessons, 10), curCurrency);
-    const btnCss = `display:block;width:100%;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:13px;border-radius:14px;background:${c.btnBg};color:${c.btnColor};border:none;cursor:pointer;font-family:'Manrope'`;
+    const btnCss = `display:block;width:100%;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:13px;border-radius:14px;background:${c.btnBg};color:${c.btnColor};border:none;cursor:pointer;font-family:'Nunito'`;
     let btn;
     if (p.free) btn = `<a href="#lead" style="${btnCss}">Записаться</a>`;
-    else if (sale && curCurrency === 'USD') btn = `<button data-usd-plan="${p.name}" data-sale="1" style="${btnCss}">Оплатить со скидкой</button><button data-usd-plan="${p.name}" style="display:block;width:100%;text-align:center;font-family:Manrope,sans-serif;font-weight:600;font-size:14px;line-height:1.4;padding:12px 0 0;text-decoration:underline;background:none;border:none;cursor:pointer;color:${c.feat}">Уже учусь: ${p.price.USD.replace(/ /g, '\u00a0')}</button>`;
+    else if (sale && curCurrency === 'USD') btn = `<button data-usd-plan="${p.name}" data-sale="1" style="${btnCss}">Оплатить со скидкой</button><button data-usd-plan="${p.name}" style="display:block;width:100%;text-align:center;font-family:Nunito,sans-serif;font-weight:600;font-size:14px;line-height:1.4;padding:12px 0 0;text-decoration:underline;background:none;border:none;cursor:pointer;color:${c.feat}">Уже учусь: ${p.price.USD.replace(/ /g, '\u00a0')}</button>`;
     else if (sale) btn = `<a href="${sale.url}" target="_blank" rel="noopener" style="${btnCss}">Оплатить со скидкой</a><a href="${curCurrency === 'RUB' ? p.pay : p.payAlt}" target="_blank" rel="noopener" style="display:block;text-align:center;font-weight:600;font-size:14px;line-height:1.4;padding:12px 0 0;color:${c.feat};text-decoration:underline">Уже учусь: ${p.price[curCurrency].replace(/ /g, '\u00a0')}</a>`;
     else if (curCurrency === 'RUB') btn = `<a href="${p.pay}" target="_blank" rel="noopener" style="${btnCss}">Оплатить</a>`;
     else if (curCurrency === 'KZT') btn = `<a href="${p.payAlt}" target="_blank" rel="noopener" style="${btnCss}">Оплатить</a>`;
@@ -686,6 +689,6 @@ document.querySelectorAll('form[data-leadform]').forEach(form => {
   });
 });
 </script>
-<script src="/pay-who.js?v=2"></script>
+<script src="/pay-who.js?v=3"></script>
 </body>
 </html>

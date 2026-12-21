@@ -49,15 +49,15 @@
     var both = pack[1].split(' или ');
     if (both.length === 2 && (cur === 'KZT' || cur === 'USD')) pack = [pack[0], cur === 'KZT' ? both[0] : both[1]];
     var me = saved();
-    var inp = 'width:100%;box-sizing:border-box;border:none;outline:none;font-family:Manrope,sans-serif;font-size:16px;font-weight:500;padding:14px 16px;border-radius:12px;background:#F4F5FC;color:#1A1E33;margin-bottom:10px';
+    var inp = 'width:100%;box-sizing:border-box;border:none;outline:none;font-family:Nunito,sans-serif;font-size:16px;font-weight:500;padding:14px 16px;border-radius:12px;background:#F4F5FC;color:#1A1E33;margin-bottom:10px';
     var wrap = document.createElement('div');
     wrap.setAttribute('role', 'dialog');
     wrap.setAttribute('aria-modal', 'true');
-    wrap.style.cssText = 'position:fixed;inset:0;background:rgba(26,30,51,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:200;font-family:Manrope,sans-serif';
+    wrap.style.cssText = 'position:fixed;inset:0;background:rgba(26,30,51,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:200;font-family:Nunito,sans-serif';
     wrap.innerHTML =
       '<form novalidate style="position:relative;background:#fff;border-radius:24px;padding:28px 26px 24px;max-width:430px;width:100%;box-sizing:border-box;box-shadow:0 30px 70px -30px rgba(0,0,0,.45);text-align:left">' +
         '<button type="button" data-x aria-label="Закрыть" style="position:absolute;top:14px;right:14px;width:36px;height:36px;border:none;border-radius:50%;background:#F4F5FC;color:#5A5F7D;font-size:20px;line-height:1;cursor:pointer">×</button>' +
-        '<h3 class="h-nunito" style="font-family:Nunito,Manrope,sans-serif;font-weight:900;font-size:20px;letter-spacing:-.4px;color:#1A1E33;margin:0 30px 8px 0">Кому зачислить уроки?</h3>' +
+        '<h3 class="h-nunito" style="font-family:Nunito,sans-serif;font-weight:900;font-size:20px;letter-spacing:-.4px;color:#1A1E33;margin:0 30px 8px 0">Кому зачислить уроки?</h3>' +
         '<p style="font-size:15px;line-height:1.55;color:#5A5F7D;margin:0 0 14px">Оставь имя и контакт, чтобы мы сразу поняли, от кого пришла оплата.</p>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#EEF1FF;border-radius:12px;padding:12px 16px;margin:0 0 14px">' +
           '<span style="font-size:14.5px;line-height:1.35;color:#1A1E33;font-weight:600">' + esc(pack[0]) + '</span>' +
@@ -67,7 +67,7 @@
         '<input name="name" autocomplete="name" placeholder="Имя и фамилия" value="' + esc(me.name || '') + '" style="' + inp + '">' +
         '<input name="contact" autocomplete="tel" placeholder="Телефон или ник в Telegram" value="' + esc(me.contact || '') + '" style="' + inp + '">' +
         '<p data-err style="display:none;font-size:13.5px;color:#D92D2D;margin:0 0 8px"></p>' +
-        '<button type="submit" style="display:block;width:100%;text-align:center;font-weight:700;font-size:15px;padding:14px;border-radius:14px;background:#2440D9;color:#fff;border:none;cursor:pointer;font-family:Manrope,sans-serif;margin-top:6px">Перейти к оплате</button>' +
+        '<button type="submit" style="display:block;width:100%;text-align:center;font-weight:700;font-size:15px;padding:14px;border-radius:14px;background:#2440D9;color:#fff;border:none;cursor:pointer;font-family:Nunito,sans-serif;margin-top:6px">Перейти к оплате</button>' +
         '<p style="font-size:12.5px;line-height:1.5;color:#8C90AC;margin:12px 0 0">Нажимая кнопку, вы соглашаетесь с <a href="/policy.html" target="_blank" rel="noopener" style="color:#2440D9">политикой конфиденциальности</a> и даёте <a href="/consent.html" target="_blank" rel="noopener" style="color:#2440D9">согласие на обработку персональных данных</a>.</p>' +
       '</form>';
     document.body.appendChild(wrap);
