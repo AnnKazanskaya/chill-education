@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* Личный ключ сертификата сразу убираем из адреса: его не увидят ни счётчик, ни тот, кто смотрит на экран */
-(function(){var m=/^#c=([0-9a-f-]{36})$/i.exec(location.hash);window.certKey=m?m[1]:'';window.certOwn=false;try{if(m){sessionStorage.setItem('chill_cert',m[1]);sessionStorage.removeItem('chill_own')}else{window.certKey=sessionStorage.getItem('chill_cert')||'';window.certOwn=!!window.certKey&&sessionStorage.getItem('chill_own')===window.certKey}}catch(e){}if(window.certKey&&!window.certOwn)document.documentElement.classList.add('forme');if(location.hash.indexOf('#c=')===0)history.replaceState(null,'',location.pathname+location.search)})()</script>
+(function(){var m=/^#(c|my)=([0-9a-f-]{36})$/i.exec(location.hash);window.certKey=m?m[2]:'';window.certOwn=!!m&&m[1]==='my';try{if(m){sessionStorage.setItem('chill_cert',m[2]);if(window.certOwn)sessionStorage.setItem('chill_own',m[2]);else sessionStorage.removeItem('chill_own')}else{window.certKey=sessionStorage.getItem('chill_cert')||'';window.certOwn=!!window.certKey&&sessionStorage.getItem('chill_own')===window.certKey}}catch(e){}if(window.certKey&&!window.certOwn)document.documentElement.classList.add('forme');if(/^#(c|my)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)})()</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZ42G8JVS3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WZ42G8JVS3');</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
@@ -113,6 +113,7 @@
   .lb{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
   .lb i{font-style:normal;font-weight:500;color:var(--soft)}
   .in-t{width:100%;border:1px solid var(--line);background:#fff;font:500 16px 'Nunito',sans-serif;color:var(--ink);padding:16px 18px;border-radius:14px;margin-bottom:20px}
+  .under{font-size:14px;line-height:1.45;color:var(--soft);margin:-12px 0 20px}
   .in-t::placeholder{color:#767B99}
   .in-t:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,64,217,.15)}
   .via{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
@@ -269,6 +270,9 @@
         <textarea class="in-t" id="g-msg" maxlength="90" rows="2"></textarea>
         <label class="lb" for="g-name">Как тебя зовут</label>
         <input class="in-t" id="g-name" autocomplete="name" placeholder="Имя" required>
+        <label class="lb" for="g-email">Почта того, кто дарит</label>
+        <input class="in-t" id="g-email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="name@mail.ru" aria-describedby="g-email-tip" required>
+        <p class="under" id="g-email-tip">Пришлём сюда сертификат, чтобы он у тебя сохранился. Получателю не пишем, сюрприз не раскроем.</p>
         <fieldset>
           <legend class="lb">Где тебе написать</legend>
           <div class="via">
@@ -283,7 +287,7 @@
         <label class="ok"><input type="checkbox" required><span>Я соглашаюсь с <a href="../policy.html" target="_blank" rel="noopener">политикой конфиденциальности</a> и даю <a href="../consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
         <button class="btn" type="submit" id="pay"></button>
         <p class="note" id="usd" hidden></p>
-        <p class="note">Оплачивая, ты принимаешь условия <a href="../offer.html" target="_blank" rel="noopener">публичной оферты</a>. Сертификат со своим номером появится здесь сразу после оплаты.</p>
+        <p class="note">Оплачивая, ты принимаешь условия <a href="../offer.html" target="_blank" rel="noopener">публичной оферты</a>. Сертификат со своим номером появится здесь сразу после оплаты и придёт на почту.</p>
         <p class="err" id="err" role="alert" hidden></p>
       </form>
     </div>
@@ -300,7 +304,7 @@
     <h2>Как подарить</h2>
     <ol>
       <li><h3>Собери и оплати</h3><p>Выбери кота и число уроков, впиши поздравление и оплати картой.</p></li>
-      <li><h3>Получи сертификат</h3><p>Он появится на этой странице сразу после оплаты, со своим номером. Скачай картинку или скопируй ссылку.</p></li>
+      <li><h3>Получи сертификат</h3><p>Он появится на этой странице сразу после оплаты, со своим номером, и придёт тебе на почту. Скачай картинку или скопируй ссылку.</p></li>
       <li><h3>Подари</h3><p>Получатель напишет нам в течение 12 месяцев, мы определим уровень, подберём преподавателя и расписание.</p></li>
     </ol>
   </section>
@@ -393,23 +397,24 @@ function panel(html, quiet) { $('formbox').innerHTML = '<div class="done" role="
 $('gift').addEventListener('submit', async e => {
   e.preventDefault();
   const btn = $('pay'), p = PACKS[pack];
-  const name = $('g-name').value.trim(), contact = $('g-contact').value.trim();
+  const name = $('g-name').value.trim(), contact = $('g-contact').value.trim(), email = $('g-email').value.trim();
   const via = document.querySelector('input[name=via]:checked').value;
   const to = $('g-to').value.trim(), from = $('g-from').value.trim(), msg = $('g-msg').value.trim();
   const fail = t => { $('err').innerHTML = t; $('err').hidden = false; };
   $('err').hidden = true;
   if (!name || contact.length < 3) return fail('Заполни имя и контакт: по ним мы найдём заказ, если что-то пойдёт не так.');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(email)) { $('g-email').focus(); return fail('Проверь почту: на неё придёт сертификат.'); }
   // вкладку открываем сразу по нажатию, иначе браузер её заблокирует; адрес оплаты ставим, когда заказ создан
   let tab = null;
   try { tab = window.open('', '_blank'); tab.document.title = 'Открываем оплату'; tab.document.body.textContent = 'Открываем страницу оплаты…'; } catch (x) {}
   btn.disabled = true; btn.textContent = 'Оформляем…';
   const stop = t => { if (tab) tab.close(); btn.disabled = false; render(); fail(t); };
   let r, o;
-  try { r = await ask('/start', { cur, design: DESIGNS[design].id, n: parseInt(p.n), to, from, msg, name, contact, via, promo: !!sale(pack) }); o = await r.json(); } catch (x) { return stop('Не получилось создать заказ, деньги не списаны. Проверь связь и попробуй ещё раз или напиши нам в <a href="https://t.me/chilleducation">Telegram</a>.'); }
+  try { r = await ask('/start', { cur, design: DESIGNS[design].id, n: parseInt(p.n), to, from, msg, name, contact, email, via, promo: !!sale(pack) }); o = await r.json(); } catch (x) { return stop('Не получилось создать заказ, деньги не списаны. Проверь связь и попробуй ещё раз или напиши нам в <a href="https://t.me/chilleducation">Telegram</a>.'); }
   if (!r.ok || !PAY_URL.test(o.url || '')) return stop(r.status === 429 || r.status === 400 ? String(o.error || 'Проверь данные').replace(/[<>&]/g, '') + '.' : 'Не получилось создать заказ, деньги не списаны. Попробуй ещё раз или напиши нам в <a href="https://t.me/chilleducation">Telegram</a>.');
   // сумму показываем ту, что назначил сервер; прежние неоплаченные заказы помним: вдруг оплатят старую вкладку
   const prev = keep.get();
-  keep.set({ token: o.token, url: o.url, sum: Number(o.amount).toLocaleString('ru-RU') + (o.cur === 'RUB' ? ' ₽' : ' ₸'), ts: Date.now(), old: (prev ? [prev.token, ...(prev.old || [])] : []).slice(0, 4) });
+  keep.set({ token: o.token, email, url: o.url, sum: Number(o.amount).toLocaleString('ru-RU') + (o.cur === 'RUB' ? ' ₽' : ' ₸'), ts: Date.now(), old: (prev ? [prev.token, ...(prev.old || [])] : []).slice(0, 4) });
   ev('gift_lead', { pack: p.n, currency: cur, design: DESIGNS[design].id });
   if (tab) { try { tab.opener = null; } catch (x) {} tab.location.replace(o.url); }
   waitPay();
@@ -423,7 +428,7 @@ function waitPay() {
     <p>Страница оплаты открывается в новой вкладке. Если её нет, нажми кнопку.</p>
     <a class="btn" target="_blank" rel="noopener"></a>
     <p class="wait">Ждём подтверждение оплаты</p>
-    <p>Как только деньги придут, здесь появится твой сертификат. Обычно это занимает меньше минуты.</p>
+    <p>Как только деньги придут, здесь появится твой сертификат, а копия придёт на почту. Обычно это занимает меньше минуты.</p>
     <p class="note">Деньги списались, а сертификата нет больше 10 минут? Напиши нам в <a href="https://t.me/chilleducation">Telegram</a>. Хочешь что-то поменять? <a href="#order" id="again">Собрать заново</a></p>`);
   const b = $('formbox').querySelector('.btn'); b.textContent = 'Оплатить ' + money(String(g.sum)); if (PAY_URL.test(g.url)) b.href = g.url;
   $('again').addEventListener('click', e => { e.preventDefault(); waiting = ''; clearTimeout(timer); keep.set({ ...g, again: 1 }); location.reload(); });
@@ -484,6 +489,7 @@ function ready(token, g, fresh) {
     ${files}
     <div class="row2" style="grid-template-columns:1fr;margin-top:12px"><button type="button" class="btn sec" id="s-link">Скопировать ссылку</button></div>
     <p class="note" id="s-say" role="status">Сохрани ссылку и себе: по ней сертификат всегда можно открыть снова.</p>
+    <p class="note" id="s-sent" hidden></p>
     <p class="note"><a href="./" id="s-new">Собрать ещё один сертификат</a></p>`);
   else {
     const hi = `Привет! Мне подарили сертификат № ${g.no}, ${less}. Хочу начать заниматься.`;
@@ -500,6 +506,8 @@ function ready(token, g, fresh) {
     $('s-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(hi); $('s-copy').textContent = 'Текст скопирован'; } catch (x) { say('Скопируй текст сообщения вручную, он выше.'); } });
     auto = calm ? 0 : setTimeout(openBox, 6000);
   }
+  // адрес берём из браузера покупателя: сервер почту по ссылке не отдаёт
+  const k = fresh && keep.get(); if (k && k.token === token && k.email) { $('s-sent').textContent = 'Копию отправляем на ' + k.email + '. Нет письма через пару минут? Загляни в «Спам».'; $('s-sent').hidden = false; }
   const say = t => { if (t) $('s-say').textContent = t; };
   $('s-png').addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; say('Готовим картинку…'); try { await qrReady; say(await savePicture($('cert'), 'sertifikat-' + g.no) || 'Картинку можно скачать ещё раз.'); } catch (x) { say('Картинка не получилась. Сохрани PDF или сделай снимок экрана.'); } b.disabled = false; });
   $('s-pdf').addEventListener('click', async () => { await qrReady; print(); });
