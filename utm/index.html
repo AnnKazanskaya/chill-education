@@ -66,6 +66,8 @@
       <option value="https://chill.education/">Главная — chill.education</option>
       <option value="https://chill.education/placement-test/">Тест на уровень</option>
       <option value="https://chill.education/pay.html">Оплата</option>
+      <option value="https://chill.education/gift/">Подарочные сертификаты</option>
+      <option value="https://chill.education/custom/">Индивидуальная программа</option>
       <option value="custom">Другая страница…</option>
     </select>
     <input class="inp" id="f-page-custom" placeholder="https://chill.education/…" style="display:none;margin-top:8px">
@@ -115,6 +117,7 @@
           <a id="test-short" href="#" target="_blank" rel="noopener" style="display:inline-block;font-weight:700;font-size:14px;color:#2440D9;text-decoration:none;padding:13px 6px">Проверить переход →</a>
         </div>
       </div>
+      <div class="hint" id="no-short" style="display:none;margin-top:14px">Для этой страницы короткой ссылки пока нет, работает только длинная. Нужна короткая? Напиши Ане.</div>
       <div class="lbl">Как это будет видно в отчёте GA</div>
       <div><span class="chip" id="p-source"></span><span class="chip" id="p-medium"></span><span class="chip" id="p-campaign"></span><span class="chip" id="p-content" style="display:none"></span></div>
       <div class="hint" style="margin-top:8px">Отчёты → «Привлечение трафика». Строка появится после первых переходов (в «Реальном времени» — сразу).</div>
@@ -143,10 +146,26 @@ function slug(s){
 $('f-page').addEventListener('change',()=>{$('f-page-custom').style.display=$('f-page').value==='custom'?'':'none';});
 $('f-source').addEventListener('change',()=>{$('f-source-custom').style.display=$('f-source').value==='custom'?'':'none';});
 
+// Короткая ссылка через /go. Собираем её из длинной, поэтому она появится и у старых ссылок в списке.
+// Новую страницу добавлять в двух местах: здесь и в PAGES в файле go/index.html.
+const SRC_CODE={telegram:'tg',instagram:'ig',vk:'vk',youtube:'yt'};
+const PAGE_CODE={'/':'','/placement-test/':'test:','/pay.html':'pay:','/gift/':'gift:','/custom/':'custom:'};
+function shortOf(url){
+  let u;try{u=new URL(url);}catch(e){return null;}
+  if(!/^(www\.)?chill\.education$/.test(u.hostname)||u.hash)return null;
+  for(const k of u.searchParams.keys())if(!/^utm_(source|medium|campaign|content)$/.test(k))return null;
+  let path=u.pathname.replace(/index\.html$/,'');
+  if(!/\.html$/.test(path)&&!/\/$/.test(path))path+='/';
+  if(PAGE_CODE[path]===undefined)return null;
+  const g=k=>u.searchParams.get('utm_'+k)||'',source=g('source'),medium=g('medium'),campaign=g('campaign'),content=g('content');
+  // тип cpc обычно не пишем; пишем, если кампания сама называется как тип
+  const med=medium!=='cpc'||/^(cpc|social|referral|email)$/.test(campaign)?'.'+medium:'';
+  return 'https://chill.education/go?'+PAGE_CODE[path]+(SRC_CODE[source]||source)+med+'.'+campaign+(content?'.'+content:'');
+}
 function load(){try{return JSON.parse(localStorage.getItem('cc_utm_hist')||'[]');}catch(e){return[];}}
 function save(h){try{localStorage.setItem('cc_utm_hist',JSON.stringify(h.slice(0,10)));}catch(e){}}
 function renderHist(){
-  const h=load();
+  const h=load().map(x=>({...x,short:x.short||shortOf(x.url)}));
   $('hist-card').hidden=!h.length;
   $('hist').innerHTML=h.map((x,i)=>`
     <div class="hist-item">
@@ -156,7 +175,7 @@ function renderHist(){
         <button class="copy-mini" data-i="${i}" data-k="url">Длинную</button>
       </div>
     </div>`).join('');
-  document.querySelectorAll('.copy-mini').forEach(b=>b.addEventListener('click',()=>copyText(load()[+b.dataset.i][b.dataset.k],b)));
+  document.querySelectorAll('.copy-mini').forEach(b=>b.addEventListener('click',()=>copyText(h[+b.dataset.i][b.dataset.k],b)));
 }
 function copyText(t,btn){
   const done=()=>{const old=btn.textContent;btn.textContent='✓ Скопировано';btn.classList.add('ok-flash');setTimeout(()=>{btn.textContent=old;btn.classList.remove('ok-flash');},1600);};
@@ -180,14 +199,9 @@ $('gen').addEventListener('click',()=>{
   const url=u.toString();
   $('res-url').textContent=url;
   $('test-link').href=url;
-  // короткая ссылка через /go
-  const SRC_CODE={telegram:'tg',instagram:'ig',vk:'vk',youtube:'yt'};
-  const PAGE_CODE={'https://chill.education/':'','https://chill.education/placement-test/':'test:','https://chill.education/pay.html':'pay:'};
-  let shortUrl=null;
-  if(PAGE_CODE[page]!==undefined){
-    shortUrl='https://chill.education/go?'+PAGE_CODE[page]+(SRC_CODE[source]||source)+(medium!=='cpc'?'.'+medium:'')+'.'+campaign+(content?'.'+content:'');
-  }
+  const shortUrl=shortOf(url);
   $('short-block').style.display=shortUrl?'':'none';
+  $('no-short').style.display=shortUrl?'none':'';
   if(shortUrl){$('res-short').textContent=shortUrl;$('test-short').href=shortUrl;}
   $('p-source').textContent='source: '+source;
   $('p-medium').textContent='medium: '+medium;
@@ -199,6 +213,7 @@ $('gen').addEventListener('click',()=>{
   $('out').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 $('copy').addEventListener('click',()=>copyText($('res-url').textContent,$('copy')));
+$('copy-short').addEventListener('click',()=>copyText($('res-short').textContent,$('copy-short')));
 renderHist();
 </script>
 </body>
