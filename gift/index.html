@@ -116,7 +116,7 @@
   .under{font-size:14px;line-height:1.45;color:var(--soft);margin:-12px 0 20px}
   .in-t::placeholder{color:#767B99}
   .in-t:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,64,217,.15)}
-  .via{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+  .via{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
   .via label{position:relative;cursor:pointer}
   .via span{display:block;text-align:center;font-weight:700;font-size:15px;padding:14px 4px;border-radius:12px;background:#fff;border:1px solid var(--line)}
   .via input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -183,7 +183,6 @@
     header img{height:48px}
     .hero .btn{width:100%}
     .two{grid-template-columns:1fr}
-    .via{grid-template-columns:1fr 1fr}
     .packs span.card{padding:17px 18px}
     .packs b,.packs .pr{font-size:20px}
     .cert{border-radius:18px}
@@ -278,8 +277,7 @@
           <div class="via">
             <label><input class="hid" type="radio" name="via" value="Telegram" checked><span>Telegram</span></label>
             <label><input class="hid" type="radio" name="via" value="WhatsApp"><span>WhatsApp</span></label>
-            <label><input class="hid" type="radio" name="via" value="MAX"><span>MAX</span></label>
-            <label><input class="hid" type="radio" name="via" value="SMS"><span>SMS</span></label>
+            <label><input class="hid" type="radio" name="via" value="Другое"><span>Другое</span></label>
           </div>
         </fieldset>
         <label class="lb" for="g-contact" id="g-contact-lb">Ник или номер в Telegram</label>
@@ -371,10 +369,10 @@ $('g-msg').addEventListener('input', () => { ownMsg = true; render(); });
 ['g-to', 'g-from'].forEach(id => $(id).addEventListener('input', render));
 
 document.querySelectorAll('input[name=via]').forEach(r => r.addEventListener('change', () => {
-  const tg = r.value === 'Telegram';
-  $('g-contact-lb').textContent = tg ? 'Ник или номер в Telegram' : r.value === 'SMS' ? 'Номер для SMS' : 'Номер в ' + r.value;
-  $('g-contact').placeholder = tg ? '@username или номер' : '+7 900 123-45-67';
-  $('g-contact').type = tg ? 'text' : 'tel';
+  const tg = r.value === 'Telegram', other = r.value === 'Другое';
+  $('g-contact-lb').textContent = tg ? 'Ник или номер в Telegram' : other ? 'Как с тобой связаться' : 'Номер в ' + r.value;
+  $('g-contact').placeholder = tg ? '@username или номер' : other ? 'Например, телефон или ник' : '+7 900 123-45-67';
+  $('g-contact').type = tg || other ? 'text' : 'tel';
 }));
 
 // UTM-метки: то же хранилище на 7 дней, что на главной
