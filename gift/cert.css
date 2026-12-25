@@ -36,7 +36,8 @@
 .cert[data-d=bus]{--ct:#1A1E33;--ca:#B40F1B;--ax:40.5cqw;--aw:33cqw;--ay:3.2cqw}
 
 /* Посадочный талон: оранжевая шапка, маршрут, поля и окно слева, синий корешок справа. Фон рисует passBack в cert.js. */
-.cert[data-d=pass]{--ct:#1A1E33;--ax:47.25cqw;--aw:25cqw;--ay:auto}
+/* вырезы и уголки сквозные, поэтому подложки нет, а тень повторяет форму талона */
+.cert[data-d=pass]{background:none;--ct:#1A1E33;--ax:47.25cqw;--aw:25cqw;--ay:auto}
 .cert[data-d=pass] .art{top:11cqw;bottom:auto}
 .cert .pl{left:3.75cqw;top:2.3cqw;width:12.25cqw;height:auto}
 .cert[data-d=pass] .mn{left:0;top:0;width:73.1cqw;height:100%}

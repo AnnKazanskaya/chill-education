@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cert.css?v=9">
+<link rel="stylesheet" href="cert.css?v=10">
 <style>
   :root{--ink:#1A1E33;--soft:#5A5F7D;--blue:#2440D9;--night:#16236B;--orange:#FF7A1A;--bg:#EEF0FB;--line:#DDE1F3}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -93,6 +93,7 @@
   .d-santa{background:#D6202E}.d-lights{background:#22309A}.d-globe{background:#C9E1F6}.d-bus{background:#FFC643}.d-pass{background:#FF7A1A}
   textarea.in-t{resize:vertical;min-height:84px;line-height:1.45;display:block}
   .side .cert{box-shadow:0 34px 60px -30px rgba(10,18,70,.55)}
+  .side .cert[data-d=pass]{box-shadow:none;filter:drop-shadow(0 22px 24px rgba(10,18,70,.3))}
   .side .cert.swap .art{animation:swap .5s cubic-bezier(.3,1.5,.5,1)}
   @keyframes swap{from{transform:translateY(14%) scale(.82) rotate(-5deg)}to{transform:none}}
   .side .cert .art{transform-origin:50% 100%}
@@ -199,7 +200,7 @@
     body{background:none}
     body>*:not(main),main>*:not(.order),.order>*:not(.side),.side>*:not(.cert){display:none!important}
     main.wrap,.order{display:block;max-width:none;margin:0;padding:0}
-    .side .cert{width:210mm;border-radius:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .side .cert{width:210mm;border-radius:0;box-shadow:none!important;filter:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
   @media (prefers-reduced-motion:reduce){.wait::before{animation-duration:3s}.garland .bulb,.side .cert.swap .art{animation:none!important}html{scroll-behavior:auto}}
 </style>
@@ -316,7 +317,7 @@
 </main>
 
 <script src="../promo.js?v=4"></script>
-<script src="cert.js?v=6"></script>
+<script src="cert.js?v=8"></script>
 <script>
 // Цены те же, что у пакетов Chill Basic / Plus / Pro на главной и в pay.html
 const PACKS = [
