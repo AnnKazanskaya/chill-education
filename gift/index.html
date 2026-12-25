@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cert.css?v=8">
+<link rel="stylesheet" href="cert.css?v=9">
 <style>
   :root{--ink:#1A1E33;--soft:#5A5F7D;--blue:#2440D9;--night:#16236B;--orange:#FF7A1A;--bg:#EEF0FB;--line:#DDE1F3}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -82,7 +82,7 @@
   .cur button[aria-pressed=true]{background:var(--blue);color:#fff}
   fieldset{border:none;min-width:0}
   .hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .designs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+  .designs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
   .designs label{position:relative;cursor:pointer}
   .designs span{display:block;text-align:center;font-weight:700;font-size:14px;line-height:1.25}
   .designs span i{display:block;aspect-ratio:1;border-radius:18px;margin-bottom:8px;border:3px solid #fff;outline:3px solid transparent;transition:transform .2s}
@@ -90,7 +90,7 @@
   .designs input:checked+span i{outline-color:var(--blue)}
   .designs label:hover i{transform:translateY(-3px)}
   .designs input:focus-visible+span i{outline-color:#FF9A47}
-  .d-santa{background:#D6202E}.d-lights{background:#22309A}.d-globe{background:#C9E1F6}.d-bus{background:#FFC643}
+  .d-santa{background:#D6202E}.d-lights{background:#22309A}.d-globe{background:#C9E1F6}.d-bus{background:#FFC643}.d-pass{background:#FF7A1A}
   textarea.in-t{resize:vertical;min-height:84px;line-height:1.45;display:block}
   .side .cert{box-shadow:0 34px 60px -30px rgba(10,18,70,.55)}
   .side .cert.swap .art{animation:swap .5s cubic-bezier(.3,1.5,.5,1)}
@@ -186,7 +186,7 @@
     .packs span.card{padding:17px 18px}
     .packs b,.packs .pr{font-size:20px}
     .cert{border-radius:18px}
-    .designs{gap:8px}
+    .designs{grid-template-columns:repeat(3,1fr);gap:12px 8px}
     .designs span{font-size:13px}
     .designs span i{border-radius:14px}
     .how h2{max-width:60%;font-size:clamp(25px,8vw,32px)}
@@ -316,7 +316,7 @@
 </main>
 
 <script src="../promo.js?v=4"></script>
-<script src="cert.js?v=4"></script>
+<script src="cert.js?v=5"></script>
 <script>
 // Цены те же, что у пакетов Chill Basic / Plus / Pro на главной и в pay.html
 const PACKS = [
@@ -329,6 +329,7 @@ const DESIGNS = [
   { id: 'lights', n: 'В гирлянде',     msg: 'Merry Christmas! Пусть новый год будет ярким.' },
   { id: 'globe',  n: 'В снежном шаре', msg: 'Пусть в новом году сбудется мечта свободно заговорить.' },
   { id: 'bus',    n: 'В Лондоне',      msg: 'See you in London! Подарок для будущих путешествий.' },
+  { id: 'pass',   n: 'В самолёте',     msg: 'Пусть этот год заговорит по-английски.' },
 ];
 const $ = id => document.getElementById(id);
 const ev = (n, p) => { try { gtag('event', n, p); } catch (e) {} };
@@ -461,10 +462,15 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) retur
 
 // QR-код со ссылкой на подарок. Библиотека нужна только здесь, поэтому грузится при показе сертификата
 let qrLib = null;
-const qr = text => (qrLib = qrLib || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'qr.js?v=1'; s.onload = ok; s.onerror = no; document.head.append(s); })).then(() => {
+const qr = (text, pass) => (qrLib = qrLib || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'qr.js?v=1'; s.onload = ok; s.onerror = no; document.head.append(s); })).then(() => {
   const q = qrcode(0, 'M'); q.addData(text); q.make();
   const n = q.getModuleCount(), m = 2, w = n + m * 2; let d = '';
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + m} ${y + m}h1v1h-1z`;
+  if (pass) {   // фирменный код талона: синие точки и оранжевые серединки, уголки рисуем отдельно
+    const eye = (x, y) => `<rect x="${x + .5}" y="${y + .5}" width="6" height="6" rx="1.8" fill="#fff" stroke="#1B31B4"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx=".8" fill="#FF7A1A"/>`; let c = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x) && !(y < 7 && (x < 7 || x >= n - 7)) && !(y >= n - 7 && x < 7)) c += `<rect x="${x + m + .03}" y="${y + m + .03}" width=".94" height=".94" rx=".3"/>`;
+    return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w * 10}" height="${w * 10}" viewBox="0 0 ${w} ${w}"><g fill="#1B31B4">${c}</g>${eye(m, m)}${eye(m + n - 7, m)}${eye(m, m + n - 7)}</svg>`);
+  }
   return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w * 10}" height="${w * 10}" viewBox="0 0 ${w} ${w}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${w}v${w}H0z"/><path d="${d}"/></svg>`);
 });
 
@@ -476,7 +482,7 @@ function ready(token, g, fresh) {
   const card = { d, n: g.n, to: g.to, from: g.from, msg: g.msg, no: g.no, till };
   drawCert($('cert'), card);
   // QR-код рисуется чуть позже; без него сертификат тоже рабочий: на нём есть номер и адрес в Telegram
-  const qrReady = qr(link).then(src => { drawCert($('cert'), { ...card, qr: src }); return $('cert').querySelector('.qr').decode(); }).catch(() => {});
+  const qrReady = qr(link, d === 'pass').then(src => { drawCert($('cert'), { ...card, qr: src }); return $('cert').querySelector('.qr').decode(); }).catch(() => {});
   $('term').textContent = 'Действует до ' + till;
   $('term').nextElementSibling.textContent = mine ? 'Чтобы начать уроки, получатель пишет нам в Telegram @chilleducation и называет номер ' + g.no + '.' : 'Начать можно в любой день до этой даты.';
   $('order').classList.add('ready'); document.documentElement.classList.toggle('forme', !mine); document.title = 'Сертификат № ' + g.no + ' — Chat & Chill';

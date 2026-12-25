@@ -34,3 +34,34 @@
 .cert[data-d=lights]{--ct:#fff;--ca:#FFD45E;--ax:37.2cqw;--aw:37.6cqw;--ay:-1cqw}
 .cert[data-d=globe]{--ct:#1A1E33;--ca:#2440D9;--ax:41.5cqw;--aw:31cqw;--ay:3.4cqw}
 .cert[data-d=bus]{--ct:#1A1E33;--ca:#B40F1B;--ax:40.5cqw;--aw:33cqw;--ay:3.2cqw}
+
+/* Посадочный талон: оранжевая шапка, маршрут, поля и окно слева, синий корешок справа. Фон рисует passBack в cert.js. */
+.cert[data-d=pass]{--ct:#1A1E33;--ax:47.25cqw;--aw:25cqw;--ay:auto}
+.cert[data-d=pass] .art{top:11cqw;bottom:auto}
+.cert .pl{left:3.75cqw;top:2.3cqw;width:12.25cqw;height:auto}
+.cert[data-d=pass] .mn{left:0;top:0;width:73.1cqw;height:100%}
+.cert .mn>.pt,.cert .mn>.pn,.cert .mn>b,.cert .pf,.cert .pm{position:absolute;font-weight:900}
+.cert .pt{left:18.25cqw;top:1.85cqw;font-size:2.75cqw;line-height:1.05;letter-spacing:-.015em;color:#fff}
+.cert .pt i,.cert .pn i{display:block;font-style:normal}
+.cert .pn{right:2.1cqw;top:1.6cqw;display:flex;align-items:center;gap:1cqw;color:#fff;font-size:2.12cqw;line-height:1.02;letter-spacing:-.02em}
+.cert .pn b{font-weight:900;font-size:7.75cqw;line-height:.8;letter-spacing:-.05em}
+.cert .c1,.cert .c2{top:12.2cqw;font-size:8.5cqw;line-height:.95;letter-spacing:-.035em;color:#2440D9}
+.cert .c1,.cert .w1{left:3.75cqw}.cert .c2,.cert .w2{left:31.8cqw}
+.cert .mn>.w1,.cert .mn>.w2{top:20.8cqw;font-size:2cqw;line-height:1.3;font-weight:800}
+.cert .pf{left:3.75cqw;top:29cqw;width:43.4cqw;display:grid;grid-template-columns:21.9cqw 1fr;gap:1.6cqw 1.6cqw}
+.cert .pf small{display:block;font-weight:700;font-size:1.56cqw;line-height:1.35;color:#656B8C}
+.cert .pf b{display:block;font-weight:900;font-size:2.75cqw;line-height:1.12;letter-spacing:-.01em;min-width:0}
+.cert .pf>div{min-width:0}.cert.brk .pf b{overflow-wrap:anywhere}
+.cert .pm{left:3.75cqw;top:53.1cqw;width:65.6cqw;height:9.4cqw;display:flex;align-items:center;font-size:2.35cqw;line-height:1.3}
+.cert .pm span{font-weight:700;overflow-wrap:anywhere}
+.cert[data-d=pass].long .pf b{font-size:2.05cqw}.cert[data-d=pass].long .pf{gap:1.1cqw 1.6cqw}
+.cert[data-d=pass].xl .pf b{font-size:1.75cqw}.cert[data-d=pass].xl .pf{gap:.8cqw 1.6cqw}.cert[data-d=pass].xl .pm{font-size:2.05cqw}
+.cert[data-d=pass] .stub{width:26.9cqw;color:#fff;padding:3.5cqw 2cqw 3cqw}
+.cert[data-d=pass] .lg{display:none}
+.cert[data-d=pass] .kind{font-size:1.7cqw;line-height:1.35;margin-top:0;color:#D3DBFF}
+.cert[data-d=pass] .no{margin-top:0;line-height:1.1}
+.cert[data-d=pass] .qr{position:absolute;left:3.25cqw;top:12.81cqw;width:20.4cqw;height:20.4cqw;margin:0}
+.cert[data-d=pass].got .qr{padding:0}
+.cert[data-d=pass] .tip{position:absolute;left:2cqw;right:2cqw;top:35.6cqw;margin:0;font-weight:700;font-size:1.88cqw}
+.cert[data-d=pass] .tip b{color:#FFC24B;font-weight:900}
+.cert[data-d=pass] .till{color:#fff;font-weight:900;font-size:2.1cqw}

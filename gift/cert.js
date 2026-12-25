@@ -16,6 +16,19 @@ function sceneFront() {
   let edge = `M${CUT} 0`; for (let y = 0; y < 1000; y += 50) edge += `a25 25 0 0 0 0 50`; edge += 'H1600V0Z';
   return svgUrl(`<path d="M0 952C150 905 300 900 440 930S700 880 860 902 1090 925 1260 890V1000H0Z" fill="#DCE8FA"/><path d="M0 978C130 936 290 940 430 958S690 914 850 934 1080 958 1260 918V1000H0Z" fill="#fff"/><path d="${edge}" fill="#fff"/><path d="M${CUT + 26} 34V966" stroke="#CDD4EC" stroke-width="4" stroke-dasharray="4 16" stroke-linecap="round"/>`);
 }
+// ---------- посадочный талон: своя вёрстка, без снега и гирлянды, поэтому подходит на любое время года ----------
+const PLANE = 'M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.500-1 3.500 1v-1.500L13 19v-5.500z';
+const passBack = () => svgUrl(`<defs><linearGradient id="s" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#2F50E6"/><stop offset="1" stop-color="#2136BE"/></linearGradient></defs><path fill="#fff" d="M0 0h1600v1000H0z"/><path fill="#FF7A1A" d="M0 0h1170v150H0z"/><path fill="#ECEFFD" d="M0 850h1170v150H0z"/><path fill="url(#s)" d="M1170 0h430v1000h-430z"/><rect x="1210" y="193" width="350" height="350" rx="36" fill="#fff"/><path d="M1170 56V944" stroke="#fff" stroke-width="6" stroke-dasharray=".1 12" stroke-linecap="round"/><path fill="#EEF0FB" d="M1136 0a34 34 0 0 0 68 0zM1136 1000a34 34 0 0 1 68 0z"/><path d="M340 292Q419 218 498 292" stroke="#FF7A1A" stroke-width="5" stroke-dasharray=".1 13" stroke-linecap="round" fill="none"/><g transform="translate(419 254) rotate(90) scale(2.1) translate(-12 -12)"><path fill="#FF7A1A" d="${PLANE}"/></g>`);
+function passMain(g, mk) {
+  const main = mk('div', 'mn'), field = (k, v) => { const e = mk('div', ''); e.append(mk('small', '', k), mk('b', '', v || '\u00a0')); return e; };
+  const f = mk('div', 'pf'), n = mk('div', 'pn'), w = mk('span', '');
+  w.append(mk('i', '', g.n === 4 ? 'урока' : 'уроков'), mk('i', '', 'английского')); n.append(mk('b', '', String(g.n)), w);
+  const t = mk('div', 'pt'); t.append(mk('i', '', 'Посадочный'), mk('i', '', 'талон'));
+  f.append(field('Кому', g.to), field('От кого', g.from), field('Место', 'у окна'), field('Посадка', 'в любой день'));
+  main.append(t, n, mk('b', 'c1', 'ЭЭЭ'), mk('b', 'c2', 'YES'), mk('b', 'w1', 'Стесняюсь'), mk('b', 'w2', 'Говорю'), f);
+  const m = mk('div', 'pm'); m.append(mk('span', '', g.msg || '')); main.append(m);
+  return main;
+}
 // Собирает билет внутри элемента. g: {d, n, to, from, msg, no, till, qr}; без номера это образец до оплаты.
 function drawCert(el, g) {
   const mk = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -29,17 +42,25 @@ function drawCert(el, g) {
   const qrImg = img('qr', g.no ? g.qr : 'box-closed.webp'); if (qrImg.getAttribute('src')) stub.append(qrImg);
   if (g.no) { tip.append(document.createTextNode(g.qr ? 'Наведи камеру или назови номер в Telegram' : 'Чтобы начать, назови номер в Telegram'), mk('b', '', '@chilleducation')); stub.append(tip, mk('div', 'till', 'до ' + g.till)); }
   else { tip.textContent = 'Номер и QR-код появятся после оплаты'; stub.append(tip, mk('div', 'till', 'Действует 12 месяцев')); }
+  const pass = g.d === 'pass', body = pass ? passMain(g, mk) : main;
   el.dataset.d = g.d; el.classList.toggle('got', !!g.no);
   // пока человек печатает, меняем только текст: картинки не мигают
   const key = [g.d, g.no || '', g.qr ? 1 : 0].join();
-  if (el.dataset.key === key) { el.querySelector('.mn').replaceWith(main); fitText(el); return; }
+  if (el.dataset.key === key) { el.querySelector('.mn').replaceWith(body); fitText(el); return; }
   el.dataset.key = key;
-  el.replaceChildren(img('sb', sceneBack(g.d)), img('art', g.d === 'santa' ? 'head.webp' : g.d + '.webp'), img('paw', 'paw.webp'), img('sf', sceneFront()), main, stub);
+  if (pass) el.replaceChildren(img('sb', passBack()), img('art', 'pass.webp'), img('pl', 'logo-white.webp'), body, stub);
+  else el.replaceChildren(img('sb', sceneBack(g.d)), img('art', g.d === 'santa' ? 'head.webp' : g.d + '.webp'), img('paw', 'paw.webp'), img('sf', sceneFront()), main, stub);
   fitText(el); document.fonts.ready.then(() => fitText(el));
 }
 // длинные имена и поздравления: берём самый крупный размер, при котором текст не доходит до снега
 function fitText(el) {
   const m = el.querySelector('.mn'), r = el.getBoundingClientRect(); if (!m || !r.width) return;
+  if (el.dataset.d === 'pass') {   // имена не заходят на строку поздравления, поздравление остаётся в своей строке
+    el.classList.remove('brk');
+    const f = m.querySelector('.pf'), t = m.querySelector('.pm span');
+    for (const c of ['', 'long', 'xl']) { el.classList.remove('long', 'xl'); if (c) el.classList.add(c); if ([...f.querySelectorAll('b')].every(b => b.scrollWidth <= b.clientWidth + 1) && f.getBoundingClientRect().bottom - r.top <= r.width * .522 && t.getBoundingClientRect().height <= r.width * .084) return; }
+    el.classList.add('brk'); return;   // слово длиннее колонки: переносим по буквам
+  }
   for (const c of ['', 'long', 'xl']) { el.classList.remove('long', 'xl'); if (c) el.classList.add(c); if (m.getBoundingClientRect().bottom - r.top <= r.width * .555) return; }
 }
 
